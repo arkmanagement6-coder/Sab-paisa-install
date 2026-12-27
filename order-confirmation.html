@@ -4,7 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Confirmed | Thank You | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=300.0">
+    <link rel="stylesheet" href="style.css?v=301.0">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2199158620637192');
+    fbq('track', 'PageView');
+    window._ikkoPixelInitialized = true;
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2199158620637192&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
     <!-- Firebase SDKs for fast parallel loading and caching -->
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -334,6 +352,7 @@
                 if (typeof window.trackPurchaseEvent === 'function') {
                     window.trackPurchaseEvent(order);
                 }
+                setTimeout(updatePixelDiagnostics, 500);
 
                 const itemsHtml = (order.items && order.items.length > 0) ? order.items.map(item => `
                     <div class="confirmation-item">
@@ -424,7 +443,59 @@
                         <a href="account.html" class="confirm-home-btn" style="background: #0f172a;">Track in My Account</a>
                         <a href="index.html" class="confirm-home-btn">Continue Shopping</a>
                     </div>
+
+                    <!-- Meta Pixel Diagnostic Box (Visible only with &debug=true or &test=true) -->
+                    <div class="pixel-diagnostic-box" id="pixel-diag-box" style="display: none; margin-top: 30px; padding: 15px; border-radius: 8px; background-color: #f7fafc; border: 1px solid #e2e8f0; font-size: 0.85rem; font-family: monospace; color: #4a5568; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
+                        <strong style="color: #2d3748; display: block; margin-bottom: 8px; font-size: 0.9rem;">🔍 Meta Pixel Diagnostic Console</strong>
+                        <div style="margin-bottom: 4px;">Target Pixel ID: <span style="color: #2b6cb0; font-weight: 700;">2199158620637192</span></div>
+                        <div style="margin-bottom: 4px;">Library Load: <span id="diag-lib-status" style="font-weight: 700; color: #d69e2e;">Checking...</span></div>
+                        <div style="margin-bottom: 4px;">Purchase Event: <span id="diag-event-status" style="font-weight: 700; color: #d69e2e;">Verifying...</span></div>
+                        <div id="diag-details-row" style="margin-top: 8px; font-size: 0.75rem; color: #718096; line-height: 1.4; border-top: 1px dashed #e2e8f0; padding-top: 8px;">
+                            Initializing verification checks...
+                        </div>
+                    </div>
                 `;
+            }
+
+            function updatePixelDiagnostics() {
+                const libStatusEl = document.getElementById('diag-lib-status');
+                const eventStatusEl = document.getElementById('diag-event-status');
+                const detailsEl = document.getElementById('diag-details-row');
+                const diagBox = document.getElementById('pixel-diag-box');
+                if (!libStatusEl || !eventStatusEl || !detailsEl || !diagBox) return;
+
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('debug') === 'true' || params.get('test') === 'true') {
+                    diagBox.style.display = 'block';
+                }
+
+                const status = window.pixelStatus || {};
+                const fbScriptLoaded = (typeof fbq === 'function' && fbq.version);
+
+                if (fbScriptLoaded) {
+                    libStatusEl.innerText = 'Active (Loaded Successfully)';
+                    libStatusEl.style.color = '#38a169';
+                } else if (typeof fbq === 'function') {
+                    libStatusEl.innerText = 'Stub Active';
+                    libStatusEl.style.color = '#dd6b20';
+                } else {
+                    libStatusEl.innerText = 'Blocked / Failed to Load';
+                    libStatusEl.style.color = '#e53e3e';
+                }
+
+                if (status.fired === 'SUCCESS') {
+                    eventStatusEl.innerText = 'SUCCESS (Tracked ₹' + (status.value || '0') + ')';
+                    eventStatusEl.style.color = '#38a169';
+                    detailsEl.innerHTML = '✅ Purchase event successfully sent to Meta servers for order: <strong>' + (status.orderId || '') + '</strong>.';
+                } else if (status.fired && status.fired.startsWith('SKIPPED')) {
+                    eventStatusEl.innerText = 'SKIPPED (Duplicate Prevention)';
+                    eventStatusEl.style.color = '#3182ce';
+                    detailsEl.innerHTML = 'ℹ️ This order was already tracked in your current browser session.';
+                } else {
+                    eventStatusEl.innerText = status.fired || 'NOT TRIGGERED';
+                    eventStatusEl.style.color = '#e53e3e';
+                    detailsEl.innerHTML = '⚠️ Purchase event status pending or blocked by browser.';
+                }
             }
 
             function renderFailedUI(order) {

@@ -4,7 +4,31 @@ const fs = require('fs');
 const crypto = require('crypto');
 
 const PIXEL_ID = '2199158620637192';
-const ACCESS_TOKEN = 'EAAYZB5eGCk0sBSpfLiOLtukCAJ2ztQMZCtJ6yEl8VKi3wNL3afz9VHoFnPpkz0oaSOL9sGZBeDSw0TJQDPZAyHeZC1Y9GoSAlvZBZCAsIwhphU7m9PdAKtb0T2w5Db8rpvgQ1TXVFXLXvZCjqJ6gJyrYRgcTplkx9wMRu9zCZB2xSEMgIgIaTjIO4aBknOf3F3JUZB5wZDZD';
+const ACCESS_TOKEN = 'EAAYZB5eGCk0sBTZACDJMerZAgigLNmZAZCRHXeozbLlgN7POHNM5m7EFakZBOOD4ZAa43Q06b0xZC7FjBaDXBOWmDlPsvZB6jQXsmJsZCu2ARdO4Cma2xFS8PZAmSSPYzbhO15cdhZCmX4vYKKZAFZAk1oeSxQZCRPj2zOoEanUbJcYN21aPeU5XwhYboNIRmL1EU1SnwZDZD';
+
+function makeRequest(url, method, headers, postData) {
+    return new Promise((resolve, reject) => {
+        const parsedUrl = new URL(url);
+        const options = {
+            hostname: parsedUrl.hostname,
+            port: parsedUrl.port || 443,
+            path: parsedUrl.pathname + parsedUrl.search,
+            method: method,
+            headers: {
+                ...headers,
+                ...(postData ? { 'Content-Length': Buffer.byteLength(postData) } : {})
+            }
+        };
+        const req = https.request(options, (res) => {
+            let body = '';
+            res.on('data', chunk => body += chunk);
+            res.on('end', () => resolve({ statusCode: res.statusCode, body }));
+        });
+        req.on('error', err => reject(err));
+        if (postData) req.write(postData);
+        req.end();
+    });
+}
 
 function sha256(str) {
     if (!str) return undefined;

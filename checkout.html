@@ -4,13 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secure Checkout | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=300.0">
+    <link rel="stylesheet" href="style.css?v=301.0">
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2199158620637192');
+    fbq('track', 'PageView');
+    window._ikkoPixelInitialized = true;
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=2199158620637192&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
     <style>
-        html, body {
+        html {
+            background: #f8fafc;
+        }
+        body {
             background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
             color: #0f172a;
             max-width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
         .premium-checkout-wrap {
             max-width: 1160px;
@@ -213,74 +234,80 @@
         .gateway-promo-hero {
             background: linear-gradient(135deg, #0f172a 0%, #064e3b 55%, #047857 100%);
             color: #ffffff;
-            border-radius: 16px;
-            padding: 20px 22px;
-            margin-bottom: 20px;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
             flex-wrap: wrap;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 26px rgba(6, 78, 59, 0.22);
+            box-shadow: 0 8px 22px rgba(6, 78, 59, 0.2);
         }
         .gateway-promo-hero::after {
             content: '';
             position: absolute;
             right: -30px;
             top: -40px;
-            width: 150px;
-            height: 150px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.25) 0%, transparent 70%);
             pointer-events: none;
         }
         .gateway-promo-left {
             display: flex;
             align-items: center;
-            gap: 14px;
-            min-width: 0;
-            flex: 1;
+            gap: 12px;
+            min-width: 240px;
+            flex: 1 1 260px;
         }
         .gateway-promo-badge-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.45rem;
+            font-size: 1.3rem;
             font-weight: 800;
             color: #34d399;
             flex-shrink: 0;
         }
+        .gateway-promo-text {
+            min-width: 0;
+            flex: 1;
+        }
         .gateway-promo-text h3 {
-            margin: 0 0 4px 0;
-            font-size: 1.02rem;
+            margin: 0 0 3px 0;
+            font-size: 0.98rem;
             font-weight: 800;
             color: #ffffff;
+            line-height: 1.3;
         }
         .gateway-promo-text p {
             margin: 0;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #d1fae5;
-            line-height: 1.4;
+            line-height: 1.45;
         }
         .gateway-promo-chips {
             display: flex;
-            gap: 6px;
+            gap: 8px;
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
         .gateway-promo-chip {
-            background: rgba(255, 255, 255, 0.13);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
             color: #ffffff;
             font-size: 0.72rem;
             font-weight: 700;
-            padding: 4px 9px;
+            padding: 5px 10px;
             border-radius: 999px;
             white-space: nowrap;
         }
@@ -718,17 +745,22 @@
             right: 0;
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
-            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
-            padding: 10px 14px;
-            z-index: 1000;
+            box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.14);
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) 14px;
+            z-index: 9999;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
             box-sizing: border-box;
         }
+        .summary-mobile-pay-wrap {
+            display: none;
+            margin-top: 16px;
+        }
         .mcs-total-col {
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
         .mcs-label {
             font-size: 0.72rem;
@@ -736,7 +768,7 @@
             font-weight: 600;
         }
         .mcs-price {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: #0f172a;
             line-height: 1.2;
@@ -744,8 +776,8 @@
         .mcs-btn {
             flex: 1;
             max-width: 240px;
-            padding: 12px 16px;
-            font-size: 0.92rem;
+            padding: 13px 16px;
+            font-size: 0.94rem;
             border-radius: 10px;
         }
 
@@ -757,6 +789,50 @@
             .chk-sidebar {
                 position: static;
             }
+            body.step2-active {
+                padding-bottom: 84px;
+            }
+            body.step2-active .mobile-pay-sticky {
+                display: flex !important;
+            }
+            body.step2-active .summary-mobile-pay-wrap {
+                display: block;
+            }
+        }
+        @media (max-width: 768px) {
+            .gateway-promo-hero {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 15px 16px;
+                gap: 12px;
+            }
+            .gateway-promo-left {
+                min-width: 0;
+                flex: none;
+                width: 100%;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .gateway-promo-badge-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1.15rem;
+                margin-top: 2px;
+            }
+            .gateway-promo-text h3 {
+                font-size: 0.95rem;
+                margin-bottom: 4px;
+            }
+            .gateway-promo-text p {
+                font-size: 0.8rem;
+                line-height: 1.45;
+            }
+            .gateway-promo-chips {
+                width: 100%;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.14);
+                gap: 8px;
+            }
         }
         @media (max-width: 640px) {
             .plan-options-grid {
@@ -764,7 +840,7 @@
             }
             .premium-checkout-wrap {
                 padding: 0 12px;
-                margin: 14px auto 95px auto;
+                margin: 14px auto 40px auto;
             }
             .chk-page-heading h1 {
                 font-size: 1.3rem;
@@ -800,16 +876,8 @@
                 font-size: 16px;
                 padding: 11px 12px;
             }
-            .gateway-promo-hero {
-                padding: 16px 14px;
-            }
-            .gateway-promo-badge-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-            }
             .desktop-pay-wrap {
-                display: none;
+                display: block;
             }
         }
     </style>
@@ -1104,6 +1172,14 @@
                         <div class="chk-trust-item"><span>🚚</span>Express Delivery</div>
                         <div class="chk-trust-item"><span>🔄</span>7-Day Returns</div>
                     </div>
+
+                    <!-- Mobile Inline Pay Button inside Order Summary (Step 2) -->
+                    <div class="summary-mobile-pay-wrap">
+                        <button type="button" class="btn-pay-cta" id="summary-pay-btn" onclick="handleProceedSabPaisaOrder()">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <span id="summary-pay-btn-text">Pay Securely via SabPaisa</span>
+                        </button>
+                    </div>
                 </div>
             </aside>
         </div>
@@ -1200,6 +1276,7 @@
             if (step === 1) {
                 addressSec.style.display = 'block';
                 paymentSec.style.display = 'none';
+                document.body.classList.remove('step2-active');
                 stickyBar.style.display = 'none';
 
                 indAddress.classList.add('active');
@@ -1210,7 +1287,8 @@
             } else {
                 addressSec.style.display = 'none';
                 paymentSec.style.display = 'block';
-                stickyBar.style.display = window.innerWidth <= 640 ? 'flex' : 'none';
+                document.body.classList.add('step2-active');
+                stickyBar.style.display = '';
 
                 indAddress.classList.remove('active');
                 indAddress.classList.add('completed');
@@ -1366,11 +1444,12 @@
             document.getElementById('sticky-final-price').innerText = formatPrice(planCalc.payableNow);
 
             const payBtnText = document.getElementById('desktop-pay-btn-text');
-            if (payBtnText) {
-                payBtnText.innerText = planCalc.plan === 'partial'
-                    ? `Pay ${formatPrice(planCalc.payableNow)} Advance (30%) via SabPaisa`
-                    : `Pay ${formatPrice(planCalc.payableNow)} Full Amount (10% OFF) via SabPaisa`;
-            }
+            const summaryPayBtnText = document.getElementById('summary-pay-btn-text');
+            const fullBtnLabel = planCalc.plan === 'partial'
+                ? `Pay ${formatPrice(planCalc.payableNow)} Advance (30%) via SabPaisa`
+                : `Pay ${formatPrice(planCalc.payableNow)} Full Amount (10% OFF) via SabPaisa`;
+            if (payBtnText) payBtnText.innerText = fullBtnLabel;
+            if (summaryPayBtnText) summaryPayBtnText.innerText = fullBtnLabel;
             const mobilePayBtn = document.getElementById('mobile-pay-btn');
             if (mobilePayBtn && !mobilePayBtn.disabled) {
                 mobilePayBtn.innerText = planCalc.plan === 'partial'
@@ -1418,11 +1497,14 @@
             }
 
             const desktopBtn = document.getElementById('desktop-pay-btn');
+            const summaryBtn = document.getElementById('summary-pay-btn');
             const mobileBtn = document.getElementById('mobile-pay-btn');
-            if (desktopBtn) {
-                desktopBtn.disabled = true;
-                desktopBtn.innerText = 'Connecting SabPaisa Gateway... ⏳';
-            }
+            [desktopBtn, summaryBtn].forEach(btn => {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerText = 'Connecting SabPaisa Gateway... ⏳';
+                }
+            });
             if (mobileBtn) {
                 mobileBtn.disabled = true;
                 mobileBtn.innerText = 'Connecting... ⏳';
@@ -1523,10 +1605,15 @@
 
         function restorePayButtons() {
             const desktopBtn = document.getElementById('desktop-pay-btn');
+            const summaryBtn = document.getElementById('summary-pay-btn');
             const mobileBtn = document.getElementById('mobile-pay-btn');
             if (desktopBtn) {
                 desktopBtn.disabled = false;
                 desktopBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span id="desktop-pay-btn-text">Pay Securely via SabPaisa</span>`;
+            }
+            if (summaryBtn) {
+                summaryBtn.disabled = false;
+                summaryBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span id="summary-pay-btn-text">Pay Securely via SabPaisa</span>`;
             }
             if (mobileBtn) {
                 mobileBtn.disabled = false;
@@ -1534,12 +1621,7 @@
             renderCheckoutSummary();
         }
 
-        window.addEventListener('resize', () => {
-            const stickyBar = document.getElementById('sticky-bottom-action-bar');
-            if (stickyBar && currentWizardStep === 2) {
-                stickyBar.style.display = window.innerWidth <= 640 ? 'flex' : 'none';
-            }
-        });
+        // Step 2 sticky bar visibility is handled cleanly via CSS (body.step2-active)
 
         window.addEventListener('load', () => {
             showWizardStep(1);

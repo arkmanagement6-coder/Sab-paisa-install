@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const https = require('https');
 
 const PIXEL_ID = '2199158620637192';
-const ACCESS_TOKEN = 'EAAYZB5eGCk0sBSpfLiOLtukCAJ2ztQMZCtJ6yEl8VKi3wNL3afz9VHoFnPpkz0oaSOL9sGZBeDSw0TJQDPZAyHeZC1Y9GoSAlvZBZCAsIwhphU7m9PdAKtb0T2w5Db8rpvgQ1TXVFXLXvZCjqJ6gJyrYRgcTplkx9wMRu9zCZB2xSEMgIgIaTjIO4aBknOf3F3JUZB5wZDZD';
+const ACCESS_TOKEN = 'EAAYZB5eGCk0sBTZACDJMerZAgigLNmZAZCRHXeozbLlgN7POHNM5m7EFakZBOOD4ZAa43Q06b0xZC7FjBaDXBOWmDlPsvZB6jQXsmJsZCu2ARdO4Cma2xFS8PZAmSSPYzbhO15cdhZCmX4vYKKZAFZAk1oeSxQZCRPj2zOoEanUbJcYN21aPeU5XwhYboNIRmL1EU1SnwZDZD';
 
 // Tracked orders cache to prevent duplicate CAPI fires in memory
 const firedWebhookOrderIds = {};
