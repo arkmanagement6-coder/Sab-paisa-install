@@ -160,7 +160,7 @@ const INITIAL_PRODUCTS = [
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_11.webp",
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_22.webp"
     ],
-    "price": "₹999.00",
+    "price": "₹3,999.00",
     "category": "smart-phone",
     "url": "/products/mindone-pro-card-sized-ai-smartphone-copy",
     "images": [
@@ -2296,7 +2296,7 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
-const CURRENT_PRODUCTS_VERSION = 'v302_inr_18';
+const CURRENT_PRODUCTS_VERSION = 'v303_inr_18';
 
 function dbInit() {
     const cachedVersion = localStorage.getItem('ikko_products_version');
