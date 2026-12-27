@@ -2810,6 +2810,34 @@ function parsePrice(priceStr) {
     return isNaN(val) ? 0 : val;
 }
 
+function renderCardPaymentOffers(priceVal) {
+    const priceNum = typeof priceVal === 'number' ? priceVal : parsePrice(priceVal);
+    if (!priceNum || priceNum <= 0) return '';
+    const booking30 = Number((priceNum * 0.30).toFixed(2));
+    const cod70 = Number((priceNum - booking30).toFixed(2));
+    const discount10 = Number((priceNum * 0.10).toFixed(2));
+    const fullPay90 = Number((priceNum - discount10).toFixed(2));
+    return `
+        <div class="card-pay-offers">
+            <div class="card-offer-pill cod-pill">
+                <div class="card-offer-top">
+                    <span>💵 30% Booking</span>
+                    <strong>${formatPrice(booking30)}</strong>
+                </div>
+                <div class="card-offer-sub">Remaining ${formatPrice(cod70)} on COD</div>
+            </div>
+            <div class="card-offer-pill full-pill">
+                <div class="card-offer-top">
+                    <span>🔥 Full Pay (-10%)</span>
+                    <strong>${formatPrice(fullPay90)}</strong>
+                </div>
+                <div class="card-offer-sub">Instant ${formatPrice(discount10)} OFF</div>
+            </div>
+        </div>
+    `;
+}
+window.renderCardPaymentOffers = renderCardPaymentOffers;
+
 // Header and Footer Rendering (Matching ikkodigital.shop design in INR + SabPaisa)
 function renderHeader() {
     const headerPlaceholder = document.getElementById('header-placeholder');

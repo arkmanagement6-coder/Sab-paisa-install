@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collections | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=300.0">
+    <link rel="stylesheet" href="style.css?v=302.0">
     <style>
         .collections-container {
             max-width: 1400px;
@@ -328,6 +328,7 @@
                                 <span class="product-card-sale-price">${p.price}</span>
                                 ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
                             </div>
+                            ${renderCardPaymentOffers(priceNum)}
                             <div class="product-card-actions">
                                 <button class="add-to-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>
                                 <a href="product.html?id=${p.id}" class="view-details-btn" title="View Details">

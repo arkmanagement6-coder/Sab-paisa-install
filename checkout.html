@@ -1624,6 +1624,16 @@
         // Step 2 sticky bar visibility is handled cleanly via CSS (body.step2-active)
 
         window.addEventListener('load', () => {
+            try {
+                const prefPlan = sessionStorage.getItem('ikko_preferred_plan');
+                if (prefPlan === 'partial' || prefPlan === 'full') {
+                    selectedPaymentPlan = prefPlan;
+                    const fullCard = document.getElementById('plan-card-full');
+                    const partialCard = document.getElementById('plan-card-partial');
+                    if (fullCard) fullCard.classList.toggle('active', selectedPaymentPlan === 'full');
+                    if (partialCard) partialCard.classList.toggle('active', selectedPaymentPlan === 'partial');
+                }
+            } catch (e) {}
             showWizardStep(1);
             renderCheckoutSummary();
             try {
