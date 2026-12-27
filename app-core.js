@@ -160,7 +160,7 @@ const INITIAL_PRODUCTS = [
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_11.webp",
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_22.webp"
     ],
-    "price": "₹6,699.00",
+    "price": "₹999.00",
     "category": "smart-phone",
     "url": "/products/mindone-pro-card-sized-ai-smartphone-copy",
     "images": [
@@ -178,7 +178,7 @@ const INITIAL_PRODUCTS = [
     "title": "MindOne Pro Card-Sized AI Smartphone",
     "badge": "",
     "description": "This pocket-sized powerhouse packs a punch with its brilliant AMOLED display and a clever 180° rotating 50MP Sony camera. Navigating your world is a breeze thanks to the seamless blend of Android 15 and the specialized iKKO AI OS. Stay connected anywhere with built-in global internet that keeps your favorite AI tools at your fingertips. It’s the tiny tech companion that proves great things really do come in small, card-sized packages.\n\n<strong>Processor</strong>\n\n<ul>\n  <li>MediaTek MT8781\nOcta-core CPU (2× Cortex-A76 @ 2.2GHz + 6× Cortex-A55 @ 2.0GHz)\nMemory\n</li>\n</ul>\n<ul>\n  <li>8GB RAM\n256GB internal storage\nOperating System</li>\n</ul>\n\n<ul>\n  <li>Android 15\niKKO AI OS\nProcessor\n</li>\n</ul>\n\n<ul>\n  <li>MediaTek MT8781\nOcta-core CPU (2× Cortex-A76 @ 2.2GHz + 6× Cortex-A55 @ 2.0GHz)\nMemory</li>\n</ul>\n\n<ul>\n  <li>8GB RAM\n256GB internal storage\nOperating System\n</li>\n</ul>\n\n<ul>\n  <li>Android 15\nDisplay</li>\n</ul>\n\n<ul>\n  <li>AMOLED\n1240 × 1080 resolution\n90Hz refresh rate\n16.7 million colors\nDC Dimming\nSapphire Glass (9H hardness) on Pro model\nCamera\n</li>\n</ul>\n\n<ul>\n  <li>50MP Sony sensor (1/1.56\")\nf/1.88 aperture, OIS, LED flash\nH.265 video, 1440p @ 30fps\nSupports 180° flip angle</li>\n</ul>\n\n<table class=\"specs-table\" style=\"width:100%; border-collapse:collapse; margin: 15px 0;\">\n  <tbody>\n    <tr>\n      <td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Operating System</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Android 15 + iKKO AI OS</td></tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Camera</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">50MP 180° rotating Sony camera</td></tr>\n<tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Display Type</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">AMOLED Display</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Connectivity</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Built-in Global Internet</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Form Factor</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Card-Sized Compact Design</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Material</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">Glass and Metal Alloy (estimated: true)</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Dimensions</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">3.4 x 2.1 x 0.4 inches (estimated: true)</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Weight</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">2.2 lbs</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Warranty</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">1-year manufacturer warranty</td>\n</tr><tr>\n<td style=\"border:1px solid #cbd5e1; padding:8px; font-weight:bold;\">Special Feature</td>\n      <td style=\"border:1px solid #cbd5e1; padding:8px;\">AI tool integration</td>\n    </tr>\n  </tbody>\n</table>\n\n<h2>Yes, it's that compact, Only 8.9mm thin.</h2>\nOnly 8.9mm thin. Just 86×72mm. AMOLED display — protected by Sapphire Glass. We know many of you miss smaller phones, but still want something smart, stylish, and capable. That's why we set out to create one that's both ultra-portable and modern.\n\n<h2>Sapphire Glass Display</h2>\nMindOne (Pro Model) features a full Sapphire Glass screen (9H hardness), tougher than regular tempered glass. We've thickened the glass and added precision curved edges to make it even more resistant to cracks and drops. It won't scratch. It won't crack easily. That means no screen protectors, no worries!\n\n<h2>How Small is MindOne?</h2>\nMindOne never weighs you down. It’s perfect as a second phone or your go-to everyday device: smart, light, and essential.\n\n<h2>Sony 50MP Flip Camera</h2>\nMindOne packs a 50MP Sony 1/1.56” sensor with custom OIS and a bright F1.88 aperture, specs you'd normally see on a rear camera. But this one flips.\n\nUp for selfies\nDown for shots\nLocks at any angle\nProtected by scratch-resistant Sapphire Glass for long-term durability\n\n<h2>Android 15</h2>\nWe support at least 3 major Android upgrades and 5 years of security patches, so your device stays secure and up to date for the long haul.",
-    "comparePrice": "₹35,699.00",
+    "comparePrice": "₹3,499.00",
     "stockStatus": "in-stock",
     "handle": "mindone-pro-card-sized-ai-smartphone",
     "brand": "IKKO",
@@ -2296,7 +2296,7 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
-const CURRENT_PRODUCTS_VERSION = 'v300_inr_18';
+const CURRENT_PRODUCTS_VERSION = 'v301_inr_18';
 
 function dbInit() {
     const cachedVersion = localStorage.getItem('ikko_products_version');
@@ -2826,7 +2826,7 @@ function renderHeader() {
             <div class="announcement-bar__text">
                 <span>⚡ Free Express Shipping Across India</span>
                 <span class="ann-sep">•</span>
-                <span>🛡️ Pay Securely via SabPaisa (UPI, Cards &amp; NetBanking)</span>
+                <span>💳 UPI, Cards &amp; NetBanking Accepted</span>
                 <span class="ann-sep hide-sm">•</span>
                 <span class="hide-sm">💵 Partial Pay (30% Advance + 70% COD) Available</span>
             </div>
@@ -2930,9 +2930,9 @@ function renderFooter() {
                         <span class="logo-mark small">I</span>
                         <h3>IKKO DIGITAL</h3>
                     </div>
-                    <p>Your trusted online marketplace in India for top-rated tech, smart TVs, home appliances, travel luggage, and family essentials — with free express shipping, SabPaisa secure checkout, and Partial Pay + COD.</p>
+                    <p>Your trusted online marketplace in India for top-rated tech, smart TVs, home appliances, travel luggage, and family essentials — with free express shipping, instant UPI/Card checkout, and Partial Pay + COD.</p>
                     <div class="footer-crypto-pills">
-                        <span>SabPaisa UPI</span>
+                        <span>UPI / Paytm / PhonePe</span>
                         <span>Cards &amp; NetBanking</span>
                         <span>30% Partial + COD</span>
                     </div>
