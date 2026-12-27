@@ -223,7 +223,7 @@
                         <div class="auth-brand-head">
                             <div class="auth-brand-icon">👤</div>
                             <h1>Customer Account</h1>
-                            <p>Sign in or create your account to track your orders, SabPaisa payment receipts &amp; COD balance.</p>
+                            <p>Sign in or create your account to track your orders, payment receipts &amp; COD balance.</p>
                         </div>
 
                         <div class="auth-tabs">
@@ -444,7 +444,7 @@
                 <div class="empty-orders-box">
                     <div style="font-size: 2.2rem; margin-bottom: 10px;">🛍️</div>
                     <p style="font-weight: 700; color: #334155; margin-bottom: 6px;">No orders found in this view.</p>
-                    <p style="font-size: 0.85rem; margin-bottom: 18px;">Explore our latest deals and checkout securely via SabPaisa in INR (₹).</p>
+                    <p style="font-size: 0.85rem; margin-bottom: 18px;">Explore our latest deals and checkout easily in INR (₹).</p>
                     <a href="index.html" class="order-action-link emerald">Browse Deals →</a>
                 </div>
             ` : `
@@ -464,7 +464,7 @@
                             bannerClass = 'approved';
                             bannerHtml = `
                                 <div>
-                                    <strong>✅ Order Confirmed via SabPaisa</strong><br>
+                                    <strong>✅ Order Confirmed</strong><br>
                                     <span>Your order is confirmed and being prepared for express delivery across India.</span>
                                 </div>
                                 <a href="order-confirmation.html?orderId=${encodeURIComponent(o.id)}" class="order-action-link emerald">View Receipt →</a>
@@ -476,7 +476,7 @@
                             bannerHtml = `
                                 <div>
                                     <strong>❌ Payment Not Completed / Cancelled</strong><br>
-                                    <span>Your SabPaisa transaction did not complete. You can retry checkout anytime.</span>
+                                    <span>Your payment transaction did not complete. You can retry checkout anytime.</span>
                                 </div>
                                 <a href="checkout.html" class="order-action-link navy">Retry Checkout →</a>
                             `;
@@ -484,7 +484,7 @@
                             bannerHtml = `
                                 <div>
                                     <strong>💳 Payment Pending</strong><br>
-                                    <span>Complete your payment via SabPaisa to confirm this order.</span>
+                                    <span>Complete your online payment to confirm this order.</span>
                                 </div>
                                 <a href="checkout.html" class="order-action-link emerald">Complete Payment →</a>
                             `;
@@ -498,7 +498,7 @@
                             ? `<span style="background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:6px; font-weight:700;">30% Advance: ${formatPrice(o.payableNow || 0)} • COD Due: ${formatPrice(o.codRemaining || 0)}</span>`
                             : (o.paymentPlan === 'full' && Number(o.fullPayDiscount) > 0
                                 ? `<span style="background:#d1fae5; color:#065f46; padding:3px 8px; border-radius:6px; font-weight:700;">Full Payment (Extra 10% OFF) — ${formatPrice(o.payableNow || o.total || 0)}</span>`
-                                : `<span>Method: <strong>SabPaisa Payment Gateway</strong></span>`);
+                                : `<span>Method: <strong>Online Payment</strong></span>`);
 
                         return `
                             <div class="order-card ${cardExtraClass}">
@@ -535,7 +535,7 @@
                                     `).join('')}
                                     <div class="order-payment-strip">
                                         <div>${planDetailsHtml}</div>
-                                        ${o.utr ? `<span style="font-family: monospace; font-size: 0.78rem;">Ref: ${o.utr}</span>` : ''}
+                                        ${o.utr ? `<span style="font-family: monospace; font-size: 0.78rem;">Ref: ${String(o.utr).replace(/sabpaisa\s*/gi, '').trim() || 'Verified'}</span>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -548,7 +548,7 @@
                 <div class="dash-topbar">
                     <div class="dash-welcome">
                         <h1>Welcome, ${customer.name || 'Customer'}</h1>
-                        <p>Track your orders, SabPaisa receipts &amp; COD payment details in real time.</p>
+                        <p>Track your orders, payment receipts &amp; COD details in real time.</p>
                     </div>
                     <div class="dash-actions">
                         <span class="live-sync-pill"><span class="live-dot"></span> Live Status Sync On</span>
@@ -611,7 +611,7 @@
                     <section class="acc-panel">
                         <div class="acc-panel-head">
                             <h2>My Orders &amp; Payment Status</h2>
-                            <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">SabPaisa Verified Orders</span>
+                            <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">Verified Orders</span>
                         </div>
 
                         <div class="order-filter-pills">
