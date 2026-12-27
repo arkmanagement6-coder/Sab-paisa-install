@@ -51,11 +51,19 @@
     <script src="app-core.js?v=300.0"></script>
     <script>
         let selectedProduct = null;
-        let pdpSelectedPlan = 'full';
+        let pdpSelectedPlan = (() => {
+            try {
+                const saved = localStorage.getItem('ikko_selected_plan');
+                return (saved === 'partial' || saved === 'full') ? saved : 'full';
+            } catch (e) { return 'full'; }
+        })();
 
         function selectPdpPlan(plan) {
             pdpSelectedPlan = plan === 'partial' ? 'partial' : 'full';
-            try { sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan); } catch (e) {}
+            try {
+                localStorage.setItem('ikko_selected_plan', pdpSelectedPlan);
+                sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan);
+            } catch (e) {}
             const codBox = document.getElementById('pdp-plan-cod');
             const fullBox = document.getElementById('pdp-plan-full');
             if (codBox) codBox.classList.toggle('active', pdpSelectedPlan === 'partial');
@@ -239,13 +247,20 @@
 
         async function handleBuyNow() {
             const qty = parseInt(document.getElementById('pdp-qty').value) || 1;
-            try { sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan); } catch (e) {}
+            try {
+                localStorage.setItem('ikko_selected_plan', pdpSelectedPlan);
+                sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan);
+            } catch (e) {}
             await addToCart(selectedProduct.id, qty);
             window.location.href = 'checkout.html';
         }
 
         async function handleAddToCartPDP() {
             const qty = parseInt(document.getElementById('pdp-qty').value) || 1;
+            try {
+                localStorage.setItem('ikko_selected_plan', pdpSelectedPlan);
+                sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan);
+            } catch (e) {}
             await addToCart(selectedProduct.id, qty);
         }
 
@@ -511,7 +526,6 @@
                                 <span class="product-card-sale-price">${p.price}</span>
                                 ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
                             </div>
-                            ${renderCardPaymentOffers(priceNum)}
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>
                             </h2>
