@@ -3,317 +3,1413 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout | Online Store</title>
-    <link rel="stylesheet" href="style.css?v=200.0">
-    <!-- Firebase SDKs for fast parallel loading and caching -->
-    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2199158620637192');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2199158620637192&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    <title>Secure Checkout | IKKO DIGITAL</title>
+    <link rel="stylesheet" href="style.css?v=300.0">
     <style>
-        body {
-            padding-bottom: 95px;
+        html, body {
+            background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);
+            color: #0f172a;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        .premium-checkout-wrap {
+            max-width: 1160px;
+            width: 100%;
+            margin: 24px auto 70px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+            font-family: 'Inter', var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Top Header & Stepper */
+        .chk-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .chk-page-heading {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .chk-page-heading h1 {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .chk-secure-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .chk-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+        .chk-step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .chk-step-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .chk-step-item.active {
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .chk-step-item.active .chk-step-circle {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+        }
+        .chk-step-item.completed {
+            color: #059669;
+        }
+        .chk-step-item.completed .chk-step-circle {
+            background: #d1fae5;
+            color: #059669;
+        }
+        .chk-step-divider {
+            flex: 1;
+            max-width: 110px;
+            height: 2px;
+            background: #e2e8f0;
+            margin: 0 16px;
+            border-radius: 2px;
+        }
+        .chk-step-divider.filled {
+            background: #10b981;
+        }
+
+        /* 2-Column Main Grid */
+        .chk-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .chk-grid > * {
+            min-width: 0;
+        }
+
+        /* Cards */
+        .chk-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.045);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .chk-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .chk-card-title {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .chk-title-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: #ecfdf5;
+            color: #059669;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Form Styling (Step 1) */
+        .chk-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .chk-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .chk-field.full {
+            grid-column: 1 / -1;
+        }
+        .chk-field label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #334155;
+        }
+        .chk-field input,
+        .chk-field select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.94rem;
+            color: #0f172a;
+            background: #f8fafc;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.18s ease;
+        }
+        .chk-field input:focus,
+        .chk-field select:focus {
+            background: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Promo Hero Banner (Step 2) */
+        .gateway-promo-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 55%, #047857 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 26px rgba(6, 78, 59, 0.22);
+        }
+        .gateway-promo-hero::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: -40px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .gateway-promo-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+        .gateway-promo-badge-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #34d399;
+            flex-shrink: 0;
+        }
+        .gateway-promo-text h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .gateway-promo-text p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: #d1fae5;
+            line-height: 1.4;
+        }
+        .gateway-promo-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .gateway-promo-chip {
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Address Mini-Strip on Step 2 */
+        .address-preview-bar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .address-preview-info {
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.45;
+            min-width: 0;
+        }
+        .address-preview-info strong {
+            color: #0f172a;
+        }
+        .btn-edit-addr-pill {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .btn-edit-addr-pill:hover {
+            border-color: #10b981;
+            color: #059669;
+        }
+
+        /* Payment Plan Cards (Full 10% OFF vs Partial 30% + 70% COD) */
+        .plan-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .plan-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+        .plan-card:hover {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .plan-card.active {
+            border-color: #10b981;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.14);
+        }
+        .plan-card.partial-card.active {
+            border-color: #d97706;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.14);
+        }
+        .plan-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .plan-card-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cmo-radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .plan-card.active .cmo-radio {
+            border-color: #10b981;
+            background: #10b981;
+        }
+        .plan-card.active .cmo-radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+        .plan-card.partial-card.active .cmo-radio {
+            border-color: #d97706;
+            background: #d97706;
+        }
+        .plan-card-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: block;
+            line-height: 1.25;
+        }
+        .plan-card-desc {
+            font-size: 0.79rem;
+            color: #64748b;
+            line-height: 1.45;
+            margin: 0;
+        }
+        .plan-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .plan-badge.discount {
+            background: #059669;
+            color: #ffffff;
+        }
+        .plan-badge.cod {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .plan-numbers-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: auto;
+        }
+        .plan-card.active .plan-numbers-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: #a7f3d0;
+        }
+        .plan-card.partial-card.active .plan-numbers-box {
+            background: rgba(255, 255, 255, 0.92);
+            border-color: #fde68a;
+        }
+        .plan-num-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.81rem;
+            color: #475569;
+            gap: 8px;
+        }
+        .plan-num-row strong {
+            font-size: 0.94rem;
+            color: #0f172a;
+        }
+        .plan-num-row.highlight-green strong {
+            color: #059669;
+        }
+        .plan-num-row.highlight-amber strong {
+            color: #b45309;
+        }
+
+        /* SabPaisa Gateway Card */
+        .sabpaisa-gateway-box {
+            border: 2px solid #10b981;
+            border-radius: 14px;
+            padding: 18px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.1);
+        }
+        .sp-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .sp-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .sp-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #10b981, #047857);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .sp-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #0f172a;
+            display: block;
+        }
+        .sp-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 2px;
+            display: block;
+        }
+        .sp-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #059669;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+        .sp-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #a7f3d0;
+        }
+        .sp-mini-pill {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #065f46;
+            background: #d1fae5;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Primary CTA Buttons */
+        .btn-pay-cta {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+            transition: all 0.18s ease;
+            box-sizing: border-box;
+        }
+        .btn-pay-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.38);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        .btn-pay-cta:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Order Summary Sidebar */
+        .chk-sidebar {
+            position: sticky;
+            top: 90px;
+        }
+        .summary-items-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .summary-item-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .summary-item-row:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .summary-item-img {
+            width: 58px;
+            height: 58px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            flex-shrink: 0;
+        }
+        .summary-item-meta {
+            flex: 1;
+            min-width: 0;
+        }
+        .summary-item-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.35;
+        }
+        .summary-qty-ctrl {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+        }
+        .summary-qty-btn {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .summary-item-qty {
+            font-size: 0.78rem;
+            color: #334155;
+            font-weight: 700;
+            min-width: 18px;
+            text-align: center;
+        }
+        .summary-item-price {
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .price-breakdown-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .pb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+        .pb-row.savings {
+            color: #059669;
+            font-weight: 700;
+        }
+        .pb-row.total {
+            margin-top: 12px;
+            padding-top: 12px;
+            margin-bottom: 0;
+            border-top: 1.5px dashed #cbd5e1;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .pb-inr-sub {
+            text-align: right;
+            font-size: 0.78rem;
+            color: #059669;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+        .pb-row.cod-due {
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 10px;
+            margin-bottom: 0;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        .chk-trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .chk-trust-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 6px;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #475569;
+            line-height: 1.3;
+        }
+        .chk-trust-item span {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        /* Mobile Sticky Bottom Bar */
+        .mobile-pay-sticky {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.1);
+            padding: 10px 14px;
+            z-index: 1000;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-sizing: border-box;
+        }
+        .mcs-total-col {
+            display: flex;
+            flex-direction: column;
+        }
+        .mcs-label {
+            font-size: 0.72rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .mcs-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        .mcs-btn {
+            flex: 1;
+            max-width: 240px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .chk-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+            .chk-sidebar {
+                position: static;
+            }
+        }
+        @media (max-width: 640px) {
+            .plan-options-grid {
+                grid-template-columns: 1fr;
+            }
+            .premium-checkout-wrap {
+                padding: 0 12px;
+                margin: 14px auto 95px auto;
+            }
+            .chk-page-heading h1 {
+                font-size: 1.3rem;
+            }
+            .chk-stepper {
+                padding: 12px;
+                margin-bottom: 16px;
+            }
+            .chk-step-item {
+                font-size: 0.8rem;
+                gap: 7px;
+            }
+            .chk-step-circle {
+                width: 26px;
+                height: 26px;
+                font-size: 0.78rem;
+            }
+            .chk-step-divider {
+                margin: 0 8px;
+                max-width: 45px;
+            }
+            .chk-card {
+                padding: 18px 15px;
+                border-radius: 14px;
+                margin-bottom: 14px;
+            }
+            .chk-form-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+            .chk-field input,
+            .chk-field select {
+                font-size: 16px;
+                padding: 11px 12px;
+            }
+            .gateway-promo-hero {
+                padding: 16px 14px;
+            }
+            .gateway-promo-badge-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .desktop-pay-wrap {
+                display: none;
+            }
         }
     </style>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-    <!-- Brand Header -->
-    <div class="brand-header-bar">
-        <div class="header-title-wrap">
-            <a href="index.html" class="header-back-btn" id="header-back-link">←</a>
-            <h1 class="header-title" id="page-header-title">Add Delivery Address</h1>
+    <div id="header-placeholder"></div>
+
+    <main class="premium-checkout-wrap">
+        <!-- Header Row -->
+        <div class="chk-header-bar">
+            <div class="chk-page-heading">
+                <h1>Secure Checkout</h1>
+            </div>
+            <div class="chk-secure-pill">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                256-Bit Encrypted SabPaisa Checkout
+            </div>
         </div>
-        <div class="secure-badge-pill">
-            🛡️ 100% Secure
+
+        <!-- Stepper -->
+        <div class="chk-stepper">
+            <div class="chk-step-item active" id="step-indicator-address">
+                <span class="chk-step-circle" id="step-circle-1">1</span>
+                <span>Shipping Details</span>
+            </div>
+            <div class="chk-step-divider" id="step-divider-1"></div>
+            <div class="chk-step-item" id="step-indicator-payment">
+                <span class="chk-step-circle" id="step-circle-2">2</span>
+                <span>Plan &amp; SabPaisa Pay</span>
+            </div>
         </div>
-    </div>
 
-    <main class="checkout-wrapper">
+        <!-- 2-Column Layout -->
+        <div class="chk-grid">
+            <!-- LEFT COLUMN: Wizard Steps -->
+            <div>
+                <!-- STEP 1: Shipping Details -->
+                <div id="wizard-step-address">
+                    <div class="chk-card">
+                        <div class="chk-card-head">
+                            <h2 class="chk-card-title">
+                                <span class="chk-title-icon">
+                                    <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </span>
+                                Shipping &amp; Delivery Address
+                            </h2>
+                            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">Pan-India Free Shipping</span>
+                        </div>
 
-        <!-- STEP 1: ADD DELIVERY ADDRESS FORM -->
-        <div id="step-1-address-container">
-            <div class="ui-card">
-                <form id="delivery-address-form" onsubmit="saveAddressAndProceed(event)">
-                    
-                    <!-- Contact Details -->
-                    <div class="form-section-title">
-                        <span>📋</span> Contact Details
-                    </div>
-                    <div class="input-group">
-                        <div class="input-wrapper">
-                            <span class="input-icon">👤</span>
-                            <input type="text" id="cust-name" class="custom-input" placeholder="Full Name" required>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <div class="input-wrapper">
-                            <span class="input-icon">📱</span>
-                            <span class="input-prefix">+91</span>
-                            <input type="tel" id="cust-phone" class="custom-input input-with-prefix" placeholder="Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <div class="input-wrapper">
-                            <span class="input-icon">✉️</span>
-                            <input type="email" id="cust-email" class="custom-input" placeholder="Email Address (Optional)">
-                        </div>
-                    </div>
+                        <form id="address-form" onsubmit="handleProceedToPayment(event)">
+                            <div class="chk-form-grid">
+                                <div class="chk-field">
+                                    <label for="cust-name">Full Name *</label>
+                                    <input type="text" id="cust-name" placeholder="Rahul Sharma" required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="cust-phone">Mobile Number (10 Digits) *</label>
+                                    <input type="tel" id="cust-phone" placeholder="9876543210" maxlength="10" pattern="[0-9]{10}" required>
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="cust-email">Email Address (Optional)</label>
+                                    <input type="email" id="cust-email" placeholder="you@example.com">
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="cust-address">House / Flat No., Street, Area &amp; Landmark *</label>
+                                    <input type="text" id="cust-address" placeholder="House No., Street, Sector / Area, Landmark" required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="cust-city">City *</label>
+                                    <input type="text" id="cust-city" placeholder="Mumbai" required>
+                                </div>
+                                <div class="chk-field">
+                                    <label for="cust-state">State *</label>
+                                    <select id="cust-state" required>
+                                        <option value="" disabled selected>Select State</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Assam">Assam</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="Chhattisgarh">Chhattisgarh</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Goa">Goa</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Haryana">Haryana</option>
+                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                        <option value="Jammu & Kashmir">Jammu &amp; Kashmir</option>
+                                        <option value="Jharkhand">Jharkhand</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Uttarakhand">Uttarakhand</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="chk-field full">
+                                    <label for="cust-pin">PIN Code (6 Digits) *</label>
+                                    <input type="text" id="cust-pin" placeholder="400001" maxlength="6" pattern="[0-9]{6}" required>
+                                </div>
+                            </div>
 
-                    <!-- Address Details -->
-                    <div class="form-section-title" style="margin-top: 22px;">
-                        <span>📍</span> Address Details
+                            <button type="submit" class="btn-pay-cta" style="margin-top: 22px;">
+                                Continue to Payment Plan
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </form>
                     </div>
-                    <div class="input-group">
-                        <div class="input-wrapper">
-                            <span class="input-icon">📍</span>
-                            <input type="text" id="cust-pin" class="custom-input" placeholder="Pincode" pattern="[0-9]{6}" maxlength="6" required>
-                        </div>
-                    </div>
-                    <div class="form-row-2">
-                        <div class="input-group">
-                            <div class="input-wrapper">
-                                <span class="input-icon">🏢</span>
-                                <input type="text" id="cust-city" class="custom-input" placeholder="City" required>
+                </div>
+
+                <!-- STEP 2: Payment Plan & Direct SabPaisa Gateway -->
+                <div id="wizard-step-payment" style="display: none;">
+                    <!-- SabPaisa Promo Hero -->
+                    <div class="gateway-promo-hero">
+                        <div class="gateway-promo-left">
+                            <div class="gateway-promo-badge-icon">₹</div>
+                            <div class="gateway-promo-text">
+                                <h3>Instant Secure SabPaisa Checkout (INR)</h3>
+                                <p>Pay via UPI, Paytm, PhonePe, Google Pay, Cards, or NetBanking with zero extra gateway fees.</p>
                             </div>
                         </div>
-                        <div class="input-group">
-                            <div class="input-wrapper">
-                                <span class="input-icon">🗺️</span>
-                                <select id="cust-state" class="custom-select" required>
-                                    <option value="" disabled selected>State</option>
-                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                    <option value="Maharashtra">Maharashtra</option>
-                                    <option value="Delhi">Delhi</option>
-                                    <option value="Karnataka">Karnataka</option>
-                                    <option value="Gujarat">Gujarat</option>
-                                    <option value="Rajasthan">Rajasthan</option>
-                                    <option value="West Bengal">West Bengal</option>
-                                    <option value="Tamil Nadu">Tamil Nadu</option>
-                                    <option value="Haryana">Haryana</option>
-                                    <option value="Bihar">Bihar</option>
-                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                    <option value="Other">Other</option>
-                                </select>
+                        <div class="gateway-promo-chips">
+                            <span class="gateway-promo-chip">⚡ 0% Extra Fee</span>
+                            <span class="gateway-promo-chip">🚚 Free Shipping</span>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address Mini Preview -->
+                    <div class="address-preview-bar">
+                        <div class="address-preview-info" id="step2-address-preview">
+                            Delivering to: <strong>Customer</strong>
+                        </div>
+                        <button type="button" class="btn-edit-addr-pill" onclick="showWizardStep(1)">✏️ Edit</button>
+                    </div>
+
+                    <!-- PAYMENT PLAN SELECTION (Full Payment 10% OFF vs Partial 30% Advance + 70% COD) -->
+                    <div class="chk-card" style="margin-bottom: 18px;">
+                        <div class="chk-card-head">
+                            <h2 class="chk-card-title">
+                                <span class="chk-title-icon">💳</span>
+                                Choose Payment Plan
+                            </h2>
+                            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">Extra 10% OFF on Full Pay</span>
+                        </div>
+
+                        <div class="plan-options-grid">
+                            <!-- Plan 1: Full Payment with Additional 10% Discount -->
+                            <div class="plan-card active" id="plan-card-full" onclick="selectPaymentPlan('full')">
+                                <div class="plan-card-head">
+                                    <div class="plan-card-left">
+                                        <span class="cmo-radio"></span>
+                                        <span class="plan-card-title">Full Payment</span>
+                                    </div>
+                                    <span class="plan-badge discount">🔥 EXTRA 10% OFF</span>
+                                </div>
+                                <p class="plan-card-desc">Pay full amount now via SabPaisa &amp; get an instant <strong>additional 10% discount</strong>. Nothing due on delivery.</p>
+                                <div class="plan-numbers-box">
+                                    <div class="plan-num-row highlight-green">
+                                        <span>Pay Now (SabPaisa)</span>
+                                        <strong id="plan-full-pay-now">₹0.00</strong>
+                                    </div>
+                                    <div class="plan-num-row">
+                                        <span>Extra 10% Savings</span>
+                                        <span id="plan-full-savings" style="color: #059669; font-weight: 700;">-₹0.00</span>
+                                    </div>
+                                    <div class="plan-num-row">
+                                        <span>Cash on Delivery</span>
+                                        <span style="font-weight: 700; color: #64748b;">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Plan 2: Partial Payment (30% Advance Now + 70% COD) -->
+                            <div class="plan-card partial-card" id="plan-card-partial" onclick="selectPaymentPlan('partial')">
+                                <div class="plan-card-head">
+                                    <div class="plan-card-left">
+                                        <span class="cmo-radio"></span>
+                                        <span class="plan-card-title">Partial Pay + COD</span>
+                                    </div>
+                                    <span class="plan-badge cod">💵 30% NOW • 70% COD</span>
+                                </div>
+                                <p class="plan-card-desc">Pay minimum <strong>30% advance</strong> now via SabPaisa to confirm your order &amp; pay the remaining <strong>70% Cash on Delivery</strong>.</p>
+                                <div class="plan-numbers-box">
+                                    <div class="plan-num-row highlight-green">
+                                        <span>Pay Now (30% Advance)</span>
+                                        <strong id="plan-partial-pay-now">₹0.00</strong>
+                                    </div>
+                                    <div class="plan-num-row highlight-amber">
+                                        <span>Remaining on Delivery (70% COD)</span>
+                                        <strong id="plan-partial-cod">₹0.00</strong>
+                                    </div>
+                                    <div class="plan-num-row">
+                                        <span>Total Order Value</span>
+                                        <span id="plan-partial-total" style="font-weight: 700; color: #334155;">₹0.00</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="input-group">
-                        <div class="input-wrapper">
-                            <span class="input-icon">🏠</span>
-                            <input type="text" id="cust-address" class="custom-input" placeholder="House / Flat / Building No." required>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <div class="input-wrapper">
-                            <span class="input-icon">🛣️</span>
-                            <input type="text" id="cust-area" class="custom-input" placeholder="Road / Area / Landmark" required>
-                        </div>
-                    </div>
 
-                    <!-- Trust Badges -->
-                    <div class="trust-badges-row">
-                        <div class="trust-badge-item">
-                            <div class="trust-icon-circle">🛡️</div>
-                            <span class="trust-badge-label">100% Secure</span>
+                    <!-- SabPaisa Secure Payment Gateway Card (No Crypto) -->
+                    <div class="chk-card">
+                        <div class="chk-card-head">
+                            <h2 class="chk-card-title">
+                                <span class="chk-title-icon">🛡️</span>
+                                Payment Gateway
+                            </h2>
+                            <span style="font-size: 0.78rem; color: #059669; font-weight: 700;">100% Secure INR</span>
                         </div>
-                        <div class="trust-badge-item">
-                            <div class="trust-icon-circle">🚚</div>
-                            <span class="trust-badge-label">Fast Delivery</span>
+
+                        <div class="sabpaisa-gateway-box">
+                            <div class="sp-top-row">
+                                <div class="sp-left">
+                                    <span class="sp-avatar">₹</span>
+                                    <div>
+                                        <span class="sp-title">SabPaisa Secure Payment Gateway</span>
+                                        <span class="sp-sub" id="checkout-sabpaisa-hint">Instant UPI, Paytm, PhonePe, Google Pay, Cards &amp; NetBanking</span>
+                                    </div>
+                                </div>
+                                <span class="sp-badge">⚡ Verified</span>
+                            </div>
+                            <div class="sp-pills-row">
+                                <span class="sp-mini-pill">Paytm UPI</span>
+                                <span class="sp-mini-pill">PhonePe</span>
+                                <span class="sp-mini-pill">Google Pay</span>
+                                <span class="sp-mini-pill">Debit / Credit Cards</span>
+                                <span class="sp-mini-pill">NetBanking</span>
+                            </div>
                         </div>
-                        <div class="trust-badge-item">
-                            <div class="trust-icon-circle">🔄</div>
-                            <span class="trust-badge-label">Easy Returns</span>
+
+                        <!-- Desktop Pay Now Button -->
+                        <div class="desktop-pay-wrap" style="margin-top: 22px;">
+                            <button type="button" class="btn-pay-cta" id="desktop-pay-btn" onclick="handleProceedSabPaisaOrder()">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span id="desktop-pay-btn-text">Pay Securely via SabPaisa</span>
+                            </button>
                         </div>
                     </div>
-
-                    <!-- Fixed Bottom Action Bar for Step 1 -->
-                    <div class="bottom-action-fixed-bar">
-                        <button type="submit" class="full-btn-theme">SAVE ADDRESS</button>
-                    </div>
-
-                </form>
+                </div>
             </div>
+
+            <!-- RIGHT COLUMN: Sticky Order Summary -->
+            <aside class="chk-sidebar">
+                <div class="chk-card">
+                    <div class="chk-card-head" style="margin-bottom: 14px; padding-bottom: 12px;">
+                        <h2 class="chk-card-title" style="font-size: 1.05rem;">Order Summary</h2>
+                        <span id="summary-item-count-badge" style="font-size: 0.78rem; font-weight: 700; color: #475569; background: #f1f5f9; padding: 3px 9px; border-radius: 999px;">0 items</span>
+                    </div>
+
+                    <div class="summary-items-stack" id="checkout-items-summary">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <div class="price-breakdown-box">
+                        <div class="pb-row">
+                            <span>Subtotal</span>
+                            <span id="price-subtotal-val">₹0.00</span>
+                        </div>
+                        <div class="pb-row savings" id="price-savings-row" style="display: none;">
+                            <span>Catalog Discount</span>
+                            <span id="price-savings-val">-₹0.00</span>
+                        </div>
+                        <div class="pb-row savings" id="price-fullpay-discount-row" style="display: none;">
+                            <span>Extra 10% Full-Pay OFF</span>
+                            <span id="price-fullpay-discount-val">-₹0.00</span>
+                        </div>
+                        <div class="pb-row">
+                            <span>Pan-India Shipping</span>
+                            <span style="color: #059669; font-weight: 800;">FREE</span>
+                        </div>
+                        <div class="pb-row total">
+                            <span id="price-final-label">Pay Now (SabPaisa)</span>
+                            <span id="price-final-total">₹0.00</span>
+                        </div>
+                        <div class="pb-inr-sub" id="price-inr-note">Includes Extra 10% OFF via SabPaisa</div>
+                        <div class="pb-row cod-due" id="price-cod-remaining-row" style="display: none;">
+                            <span>💵 Due on Delivery (70% COD)</span>
+                            <span id="price-cod-remaining-val">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="chk-trust-grid">
+                        <div class="chk-trust-item"><span>🔒</span>SabPaisa Secured</div>
+                        <div class="chk-trust-item"><span>🚚</span>Express Delivery</div>
+                        <div class="chk-trust-item"><span>🔄</span>7-Day Returns</div>
+                    </div>
+                </div>
+            </aside>
         </div>
-
-        <!-- STEP 2: CHECKOUT ITEMS & BILL DETAILS -->
-        <div id="step-2-summary-container" style="display: none;">
-            
-            <!-- Address Summary Box -->
-            <div class="ui-card saved-address-card">
-                <div class="address-card-header">
-                    <div class="address-type-tag">
-                        <span>🏠</span> Home
-                    </div>
-                    <button class="change-btn-outline" onclick="goToStep(1)">CHANGE</button>
-                </div>
-                <div class="address-text-snippet" id="summary-address-text">
-                    Address Snippet
-                </div>
-                <div class="delivery-time-badge">
-                    🚚 Express Shipping 2 to 3 Days Delivery to <span id="summary-name-text">Customer</span>
-                </div>
-            </div>
-
-            <!-- Your Items Card -->
-            <div class="ui-card">
-                <div class="items-header">
-                    <h2 class="items-title">Your Items</h2>
-                    <span class="item-count-badge" id="items-count-tag">1 items</span>
-                </div>
-
-                <div class="offer-dashed-banner" id="offer-dashed-banner-el">
-                    <span>Add 2 more items for <b>BUY 2 GET 1 FREE</b></span>
-                    <span>🎁</span>
-                </div>
-
-                <div id="cart-items-list-container">
-                    <!-- Populated dynamically -->
-                </div>
-
-                <button class="add-more-dashed-btn" onclick="window.location.href='index.html'">
-                    <span>+ Add more items</span>
-                </button>
-            </div>
-
-            <!-- Bill Details Card -->
-            <div class="ui-card">
-                <h2 class="bill-title">Bill Details</h2>
-                
-                <div class="bill-row">
-                    <span class="bill-label">Item Total</span>
-                    <span class="bill-val" id="summary-mrp-total">₹999.00</span>
-                </div>
-
-                <div class="discount-row-box" id="free-item-discount-row" style="display: none; align-items: center; justify-content: space-between; padding: 10px 14px; border-radius: 10px; background: #e8f8ee; color: #16a34a; font-weight: 700; margin-bottom: 10px; font-size: 0.88rem;">
-                    <span style="display: flex; align-items: center; gap: 6px;">🏷️ Coupon <b>BUY2GET1</b> (1 Free Item)</span>
-                    <span id="summary-free-discount-val" style="font-weight: 800; font-size: 0.95rem; color: #16a34a;">-₹0.00</span>
-                </div>
-
-                <div class="bill-row">
-                    <span class="bill-label">Handling Fee ℹ️</span>
-                    <span class="bill-val"><s style="color:#94a3b8; font-weight: normal;">₹4</s> <span class="free-pill">FREE</span></span>
-                </div>
-
-                <div class="bill-row">
-                    <span class="bill-label">Delivery Fee 🚲</span>
-                    <span class="bill-val"><s style="color:#94a3b8; font-weight: normal;">₹40</s> <span class="free-pill">FREE</span></span>
-                </div>
-
-                <div class="bill-total-row">
-                    <span>To Pay</span>
-                    <span id="summary-to-pay-price">₹999.00</span>
-                </div>
-            </div>
-
-            <!-- Bottom Fixed Bar for Step 2 -->
-            <div class="bottom-action-fixed-bar">
-                <div class="bottom-price-info">
-                    <span class="bottom-total-price" id="bottom-bar-price">₹999.00</span>
-                    <span class="bottom-bill-link" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">DETAILED BILL ▲</span>
-                </div>
-                <button class="proceed-btn-theme" id="btn-proceed-to-pay" onclick="proceedToPaymentOptions()">
-                    Proceed <span>›</span>
-                </button>
-            </div>
-
-        </div>
-
     </main>
 
-    <!-- Core Scripts -->
-    <script src="app-core.js?v=204.0"></script>
-    <script>
-        let currentStep = 1;
+    <!-- Mobile Sticky Bottom Checkout Bar (Shown on Step 2 Mobile) -->
+    <div class="mobile-pay-sticky" id="sticky-bottom-action-bar">
+        <div class="mcs-total-col">
+            <span class="mcs-label" id="sticky-payable-label">Pay Now (10% OFF)</span>
+            <span class="mcs-price" id="sticky-final-price">₹0.00</span>
+        </div>
+        <button type="button" class="btn-pay-cta mcs-btn" id="mobile-pay-btn" onclick="handleProceedSabPaisaOrder()">
+            Pay via SabPaisa →
+        </button>
+    </div>
 
-        function goToStep(step) {
-            currentStep = step;
-            const s1 = document.getElementById('step-1-address-container');
-            const s2 = document.getElementById('step-2-summary-container');
-            const titleEl = document.getElementById('page-header-title');
-            const backLink = document.getElementById('header-back-link');
+    <div id="footer-placeholder"></div>
+
+    <script src="app-core.js?v=300.0"></script>
+    <script>
+        let selectedPaymentPlan = 'full'; // 'full' (10% extra off) | 'partial' (30% advance + 70% COD)
+        let currentWizardStep = 1;
+        let initiateCheckoutTracked = false;
+
+        function computePaymentPlanAmounts(subtotal) {
+            const base = Math.max(0, Number(subtotal) || 0);
+            const fullDiscount = Number((base * 0.10).toFixed(2));
+            const fullPayNow = Number((base - fullDiscount).toFixed(2));
+            const partialPayNow = Number((base * 0.30).toFixed(2));
+            const partialCod = Number((base - partialPayNow).toFixed(2));
+
+            if (selectedPaymentPlan === 'partial') {
+                return {
+                    plan: 'partial',
+                    subtotal: base,
+                    fullPayDiscount: 0,
+                    payableNow: partialPayNow,
+                    codRemaining: partialCod,
+                    finalOrderTotal: base,
+                    fullDiscountPreview: fullDiscount,
+                    fullPayNowPreview: fullPayNow,
+                    partialPayNowPreview: partialPayNow,
+                    partialCodPreview: partialCod
+                };
+            }
+            return {
+                plan: 'full',
+                subtotal: base,
+                fullPayDiscount: fullDiscount,
+                payableNow: fullPayNow,
+                codRemaining: 0,
+                finalOrderTotal: fullPayNow,
+                fullDiscountPreview: fullDiscount,
+                fullPayNowPreview: fullPayNow,
+                partialPayNowPreview: partialPayNow,
+                partialCodPreview: partialCod
+            };
+        }
+
+        function selectPaymentPlan(plan) {
+            selectedPaymentPlan = plan === 'partial' ? 'partial' : 'full';
+            const fullCard = document.getElementById('plan-card-full');
+            const partialCard = document.getElementById('plan-card-partial');
+            if (fullCard) fullCard.classList.toggle('active', selectedPaymentPlan === 'full');
+            if (partialCard) partialCard.classList.toggle('active', selectedPaymentPlan === 'partial');
+            renderCheckoutSummary();
+        }
+
+        function updateCheckoutItemQty(idx, delta) {
+            const cart = getCart();
+            if (!cart[idx]) return;
+            cart[idx].qty = (parseInt(cart[idx].qty) || 1) + delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCart(cart);
+            if (cart.length === 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+            renderCheckoutSummary();
+        }
+
+        function showWizardStep(step) {
+            currentWizardStep = step;
+            const addressSec = document.getElementById('wizard-step-address');
+            const paymentSec = document.getElementById('wizard-step-payment');
+            const stickyBar = document.getElementById('sticky-bottom-action-bar');
+            const indAddress = document.getElementById('step-indicator-address');
+            const indPayment = document.getElementById('step-indicator-payment');
+            const divider = document.getElementById('step-divider-1');
+            const circle1 = document.getElementById('step-circle-1');
 
             if (step === 1) {
-                s1.style.display = 'block';
-                s2.style.display = 'none';
-                titleEl.innerText = 'Add Delivery Address';
-                backLink.onclick = null;
-                backLink.href = 'index.html';
+                addressSec.style.display = 'block';
+                paymentSec.style.display = 'none';
+                stickyBar.style.display = 'none';
+
+                indAddress.classList.add('active');
+                indAddress.classList.remove('completed');
+                circle1.innerText = '1';
+                indPayment.classList.remove('active');
+                divider.classList.remove('filled');
             } else {
-                s1.style.display = 'none';
-                s2.style.display = 'block';
-                titleEl.innerText = 'Checkout';
-                backLink.href = '#';
-                backLink.onclick = (e) => { e.preventDefault(); goToStep(1); };
-                renderCheckoutItemsAndBill();
+                addressSec.style.display = 'none';
+                paymentSec.style.display = 'block';
+                stickyBar.style.display = window.innerWidth <= 640 ? 'flex' : 'none';
+
+                indAddress.classList.remove('active');
+                indAddress.classList.add('completed');
+                circle1.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="3" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+                indPayment.classList.add('active');
+                divider.classList.add('filled');
+
+                const name = document.getElementById('cust-name').value.trim();
+                const phone = document.getElementById('cust-phone').value.trim();
+                const address = document.getElementById('cust-address').value.trim();
+                const city = document.getElementById('cust-city').value.trim();
+                const state = document.getElementById('cust-state').value.trim();
+                const pin = document.getElementById('cust-pin').value.trim();
+                document.getElementById('step2-address-preview').innerHTML = `
+                    <div>Delivering to: <strong>${name}</strong> (+91 ${phone})</div>
+                    <div style="font-size:0.8rem; color:#64748b;">${address}, ${city}, ${state} - ${pin}</div>
+                `;
+
+                renderCheckoutSummary();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
-        function saveAddressAndProceed(e) {
+        function handleProceedToPayment(e) {
             e.preventDefault();
-
             const name = document.getElementById('cust-name').value.trim();
-            const phone = document.getElementById('cust-phone').value.trim();
-            const pin = document.getElementById('cust-pin').value.trim();
+            const rawPhone = document.getElementById('cust-phone').value.replace(/\D/g, '');
+            const email = (document.getElementById('cust-email').value || '').trim();
+            const address = document.getElementById('cust-address').value.trim();
             const city = document.getElementById('cust-city').value.trim();
             const state = document.getElementById('cust-state').value;
-            const address = document.getElementById('cust-address').value.trim();
-            const area = document.getElementById('cust-area').value.trim();
+            const pin = document.getElementById('cust-pin').value.replace(/\D/g, '');
 
-            if (!name || !phone || !pin || !city || !state || !address || !area) {
-                alert('Please fill out all address fields.');
+            if (!name || !rawPhone || !address || !city || !state || !pin) {
+                alert('Please fill out all required delivery address fields.');
                 return;
             }
-            if (phone.length !== 10 || isNaN(phone)) {
-                alert('Please enter a valid 10-digit mobile number.');
+            if (rawPhone.length !== 10) {
+                alert('Please enter a valid 10-digit Indian mobile number.');
                 return;
             }
-            if (pin.length !== 6 || isNaN(pin)) {
+            if (pin.length !== 6) {
                 alert('Please enter a valid 6-digit PIN code.');
                 return;
             }
 
-            const emailEl = document.getElementById('cust-email');
-            const email = emailEl ? emailEl.value.trim() : '';
+            document.getElementById('cust-phone').value = rawPhone;
+            document.getElementById('cust-pin').value = pin;
 
-            const fullAddressText = `${address}, ${area}, ${city}, ${state} - ${pin}`;
-            const customerObj = {
-                name,
-                phone,
-                email,
-                pin,
-                city,
-                state,
-                address,
-                area,
-                fullAddressText
-            };
-
+            const fullAddressText = `${address}, ${city}, ${state} - ${pin}`;
             try {
-                localStorage.setItem('ikko_customer', JSON.stringify(customerObj));
-            } catch (err) {
-                console.error("Error saving customer info:", err);
-            }
+                localStorage.setItem('ikko_customer', JSON.stringify({
+                    name, phone: rawPhone, email, address, city, state, pin, fullAddressText
+                }));
+            } catch (err) {}
 
-            goToStep(2);
+            showWizardStep(2);
         }
 
-        function renderCheckoutItemsAndBill() {
+        function getOriginalTotal() {
+            const cart = getCart();
+            return cart.reduce((total, item) => {
+                const orig = parsePrice(item.comparePrice || item.price);
+                return total + (orig * item.qty);
+            }, 0);
+        }
+
+        function renderCheckoutSummary() {
+            const summaryContainer = document.getElementById('checkout-items-summary');
+            if (!summaryContainer) return;
+
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add products before checking out.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const totalItemsCount = cart.reduce((sum, i) => sum + (parseInt(i.qty) || 1), 0);
+            document.getElementById('summary-item-count-badge').innerText = `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`;
+
+            summaryContainer.innerHTML = cart.map((item, idx) => `
+                <div class="summary-item-row">
+                    <img src="${item.image}" alt="${item.title}" class="summary-item-img">
+                    <div class="summary-item-meta">
+                        <div class="summary-item-name">${item.title}</div>
+                        <div class="summary-qty-ctrl">
+                            <button type="button" class="summary-qty-btn" onclick="updateCheckoutItemQty(${idx}, -1)">-</button>
+                            <span class="summary-item-qty">${item.qty}</span>
+                            <button type="button" class="summary-qty-btn" onclick="updateCheckoutItemQty(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                    <span class="summary-item-price">${formatPrice(parsePrice(item.price) * item.qty)}</span>
+                </div>
+            `).join('');
+
+            const originalTotal = getOriginalTotal();
+            const cartSubtotal = getCartTotal();
+            const savings = Math.max(0, originalTotal - cartSubtotal);
+            const planCalc = computePaymentPlanAmounts(cartSubtotal);
+
+            // Populate Plan Cards preview numbers in INR
+            const elFullNow = document.getElementById('plan-full-pay-now');
+            const elFullSav = document.getElementById('plan-full-savings');
+            const elPartNow = document.getElementById('plan-partial-pay-now');
+            const elPartCod = document.getElementById('plan-partial-cod');
+            const elPartTot = document.getElementById('plan-partial-total');
+            if (elFullNow) elFullNow.innerText = formatPrice(planCalc.fullPayNowPreview);
+            if (elFullSav) elFullSav.innerText = '-' + formatPrice(planCalc.fullDiscountPreview);
+            if (elPartNow) elPartNow.innerText = formatPrice(planCalc.partialPayNowPreview);
+            if (elPartCod) elPartCod.innerText = formatPrice(planCalc.partialCodPreview);
+            if (elPartTot) elPartTot.innerText = formatPrice(cartSubtotal);
+
+            document.getElementById('price-subtotal-val').innerText = formatPrice(cartSubtotal);
+            const savingsRow = document.getElementById('price-savings-row');
+            if (savings > 0.01) {
+                savingsRow.style.display = 'flex';
+                document.getElementById('price-savings-val').innerText = '-' + formatPrice(savings);
+            } else {
+                savingsRow.style.display = 'none';
+            }
+
+            const fullPayDiscRow = document.getElementById('price-fullpay-discount-row');
+            const codRow = document.getElementById('price-cod-remaining-row');
+            const finalLabel = document.getElementById('price-final-label');
+            const stickyLabel = document.getElementById('sticky-payable-label');
+            const inrNote = document.getElementById('price-inr-note');
+            const gatewayHint = document.getElementById('checkout-sabpaisa-hint');
+
+            if (planCalc.plan === 'full') {
+                if (fullPayDiscRow) {
+                    fullPayDiscRow.style.display = 'flex';
+                    document.getElementById('price-fullpay-discount-val').innerText = '-' + formatPrice(planCalc.fullPayDiscount);
+                }
+                if (codRow) codRow.style.display = 'none';
+                if (finalLabel) finalLabel.innerText = 'Pay Now (10% Extra OFF)';
+                if (stickyLabel) stickyLabel.innerText = 'Pay Now (10% OFF)';
+                if (inrNote) inrNote.innerText = 'Includes Extra 10% OFF • ₹0.00 Due on Delivery';
+                if (gatewayHint) gatewayHint.innerText = `Pay ${formatPrice(planCalc.payableNow)} (10% Extra OFF) via UPI, Paytm, PhonePe, GPay or Cards`;
+            } else {
+                if (fullPayDiscRow) fullPayDiscRow.style.display = 'none';
+                if (codRow) {
+                    codRow.style.display = 'flex';
+                    document.getElementById('price-cod-remaining-val').innerText = formatPrice(planCalc.codRemaining);
+                }
+                if (finalLabel) finalLabel.innerText = 'Pay Now (30% Advance)';
+                if (stickyLabel) stickyLabel.innerText = '30% Advance Now';
+                if (inrNote) inrNote.innerText = `30% Advance via SabPaisa • ${formatPrice(planCalc.codRemaining)} Cash on Delivery`;
+                if (gatewayHint) gatewayHint.innerText = `Pay ${formatPrice(planCalc.payableNow)} (30% Advance) via SabPaisa • ${formatPrice(planCalc.codRemaining)} on Delivery`;
+            }
+
+            document.getElementById('price-final-total').innerText = formatPrice(planCalc.payableNow);
+            document.getElementById('sticky-final-price').innerText = formatPrice(planCalc.payableNow);
+
+            const payBtnText = document.getElementById('desktop-pay-btn-text');
+            if (payBtnText) {
+                payBtnText.innerText = planCalc.plan === 'partial'
+                    ? `Pay ${formatPrice(planCalc.payableNow)} Advance (30%) via SabPaisa`
+                    : `Pay ${formatPrice(planCalc.payableNow)} Full Amount (10% OFF) via SabPaisa`;
+            }
+            const mobilePayBtn = document.getElementById('mobile-pay-btn');
+            if (mobilePayBtn && !mobilePayBtn.disabled) {
+                mobilePayBtn.innerText = planCalc.plan === 'partial'
+                    ? `Pay ${formatPrice(planCalc.payableNow)} (30%) →`
+                    : `Pay ${formatPrice(planCalc.payableNow)} →`;
+            }
+
+            // Track Meta Pixel InitiateCheckout once
+            if (!initiateCheckoutTracked) {
+                initiateCheckoutTracked = true;
+                try {
+                    if (typeof fbq === 'function') {
+                        fbq('track', 'InitiateCheckout', {
+                            content_ids: cart.map(i => String(i.id)),
+                            num_items: totalItemsCount,
+                            value: planCalc.payableNow,
+                            currency: 'INR'
+                        });
+                    }
+                } catch (e) {}
+            }
+        }
+
+        // Direct SabPaisa Payment Gateway Integration (Preserving existing /api/create-payment contract unchanged)
+        async function handleProceedSabPaisaOrder() {
+            const name = document.getElementById('cust-name').value.trim();
+            const rawPhone = document.getElementById('cust-phone').value.replace(/\D/g, '');
+            const email = (document.getElementById('cust-email').value || '').trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const city = document.getElementById('cust-city').value.trim();
+            const state = document.getElementById('cust-state').value;
+            const pin = document.getElementById('cust-pin').value.replace(/\D/g, '');
+
+            if (!name || rawPhone.length !== 10 || !address || !city || !state || pin.length !== 6) {
+                alert('Shipping details are incomplete. Please verify your delivery address.');
+                showWizardStep(1);
+                return;
+            }
+
             const cart = getCart();
             if (cart.length === 0) {
                 alert('Your cart is empty.');
@@ -321,183 +1417,71 @@
                 return;
             }
 
-            // Fill Saved Address Snippet
-            let cust = {};
-            try {
-                cust = JSON.parse(localStorage.getItem('ikko_customer')) || {};
-            } catch(e){}
-
-            document.getElementById('summary-name-text').innerText = cust.name || 'Customer';
-            document.getElementById('summary-address-text').innerText = cust.fullAddressText || `${cust.address || ''}, ${cust.city || ''}, ${cust.state || ''} - ${cust.pin || ''}`;
-
-            // Fill Items list
-            document.getElementById('items-count-tag').innerText = `${cart.length} items`;
-
-            const container = document.getElementById('cart-items-list-container');
-            container.innerHTML = cart.map((item, idx) => {
-                const priceNum = parsePrice(item.price);
-                return `
-                    <div class="item-row">
-                        <img src="${item.image}" alt="${item.title}" class="item-img">
-                        <div class="item-info">
-                            <div class="item-title-text">${item.title}</div>
-                            <div class="item-variant-text">Qty: ${item.qty} Unit</div>
-                            <div class="item-price-wrap">
-                                <span class="item-current-price">₹${priceNum.toFixed(2)}</span>
-                            </div>
-                        </div>
-                        <div class="qty-stepper">
-                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
-                            <span class="qty-value">${item.qty}</span>
-                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Calculate Totals & Apply BUY 2 GET 1 FREE Offer
-            let rawTotal = 0;
-            let totalQty = 0;
-            let minPrice = Infinity;
-
-            cart.forEach(item => {
-                const priceNum = parsePrice(item.price);
-                rawTotal += priceNum * item.qty;
-                totalQty += item.qty;
-                if (priceNum > 0 && priceNum < minPrice) {
-                    minPrice = priceNum;
-                }
-            });
-
-            const offerBanner = document.getElementById('offer-dashed-banner-el');
-            const freeDiscountRow = document.getElementById('free-item-discount-row');
-
-            let freeDiscount = 0;
-            if (totalQty >= 3 && minPrice !== Infinity) {
-                const freeCount = Math.floor(totalQty / 3);
-                freeDiscount = freeCount * minPrice;
-                if (offerBanner) {
-                    offerBanner.innerHTML = `<span>🎉 Coupon <b>BUY2GET1</b> Applied! (${freeCount} ${freeCount === 1 ? 'Item' : 'Items'} FREE Included)</span><span>🎁</span>`;
-                    offerBanner.style.background = '#e8f8ee';
-                    offerBanner.style.borderColor = '#bbf7d0';
-                    offerBanner.style.color = '#16a34a';
-                }
-                if (freeDiscountRow) {
-                    freeDiscountRow.style.display = 'flex';
-                    freeDiscountRow.innerHTML = `<span style="display: flex; align-items: center; gap: 6px;">🏷️ Coupon <b>BUY2GET1</b> (${freeCount} Free ${freeCount === 1 ? 'Item' : 'Items'})</span><span id="summary-free-discount-val" style="font-weight: 800; font-size: 0.95rem; color: #16a34a;">-₹${freeDiscount.toFixed(2)}</span>`;
-                }
-            } else {
-                const needed = 3 - totalQty;
-                if (offerBanner) {
-                    offerBanner.innerHTML = `<span>Add ${needed} more ${needed === 1 ? 'item' : 'items'} for <b>BUY 2 GET 1 FREE</b></span><span>🎁</span>`;
-                    offerBanner.style.background = '#fff5f5';
-                    offerBanner.style.borderColor = '#0088cc';
-                    offerBanner.style.color = '#0088cc';
-                }
-                if (freeDiscountRow) {
-                    freeDiscountRow.style.display = 'none';
-                }
+            const desktopBtn = document.getElementById('desktop-pay-btn');
+            const mobileBtn = document.getElementById('mobile-pay-btn');
+            if (desktopBtn) {
+                desktopBtn.disabled = true;
+                desktopBtn.innerText = 'Connecting SabPaisa Gateway... ⏳';
+            }
+            if (mobileBtn) {
+                mobileBtn.disabled = true;
+                mobileBtn.innerText = 'Connecting... ⏳';
             }
 
-            const finalTotal = Math.max(0, rawTotal - freeDiscount);
-
-            document.getElementById('summary-mrp-total').innerText = `₹${rawTotal.toFixed(2)}`;
-            document.getElementById('summary-to-pay-price').innerText = `₹${finalTotal.toFixed(2)}`;
-            document.getElementById('bottom-bar-price').innerText = `₹${finalTotal.toFixed(2)}`;
-
-            // Track Meta Pixel InitiateCheckout Event accurately
-            try {
-                if (typeof fbq === 'function') {
-                    fbq('track', 'InitiateCheckout', {
-                        content_ids: cart.map(i => i.id),
-                        num_items: cart.reduce((acc, i) => acc + i.qty, 0),
-                        value: finalTotal,
-                        currency: 'INR'
-                    });
-                }
-            } catch (e) {
-                console.warn("[Pixel] InitiateCheckout tracking error:", e);
-            }
-        }
-
-        function updateQty(idx, change) {
-            let cart = getCart();
-            if (cart[idx]) {
-                cart[idx].qty += change;
-                if (cart[idx].qty <= 0) {
-                    cart.splice(idx, 1);
-                }
-                saveCart(cart);
-                if (cart.length === 0) {
-                    window.location.href = 'index.html';
-                } else {
-                    renderCheckoutItemsAndBill();
-                }
-            }
-        }
-
-        async function proceedToPaymentOptions() {
-            let cust = {};
-            try {
-                cust = JSON.parse(localStorage.getItem('ikko_customer')) || {};
-            } catch(e){}
-
-            const cart = getCart();
-            if (cart.length === 0) {
-                alert('Your cart is empty.');
-                return;
-            }
-
-            const proceedBtn = document.getElementById('btn-proceed-to-pay');
-            if (proceedBtn) {
-                proceedBtn.disabled = true;
-                proceedBtn.innerText = 'Connecting SabPaisa Gateway... ⏳';
-            }
-
-            const total = getCartTotal();
+            const cartSubtotal = getCartTotal();
+            const planCalc = computePaymentPlanAmounts(cartSubtotal);
+            const amountToPay = planCalc.payableNow;
             const orderNum = Math.floor(100000 + Math.random() * 900000);
             const orderId = `IKKO-${orderNum}`;
+            const fullAddressText = `${address}, ${city}, ${state} - ${pin}`;
 
             const order = {
                 id: orderId,
                 date: new Date().toISOString(),
                 status: 'pending_payment',
                 paymentMethod: 'sabpaisa',
+                paymentPlan: planCalc.plan,
+                paymentPlanLabel: planCalc.plan === 'partial'
+                    ? 'Partial Payment (30% Advance + 70% COD)'
+                    : 'Full Payment (Extra 10% OFF)',
+                originalSubtotal: planCalc.subtotal,
+                fullPayDiscount: planCalc.fullPayDiscount,
+                payableNow: planCalc.payableNow,
+                codRemaining: planCalc.codRemaining,
                 utr: 'Pending Payment',
                 customer: {
-                    name: cust.name || 'Customer',
-                    phone: cust.phone || '',
-                    address: cust.fullAddressText || `${cust.address || ''}, ${cust.city || ''}`,
-                    city: cust.city || '',
-                    state: cust.state || '',
-                    pin: cust.pin || ''
+                    name,
+                    phone: rawPhone,
+                    email: email || `${rawPhone}@arkdigital.store`,
+                    address: fullAddressText,
+                    city,
+                    state,
+                    pin
                 },
                 items: cart,
-                total: total
+                total: planCalc.finalOrderTotal
             };
 
-            // Await saveOrder so Firestore sync finishes before redirecting
             try {
                 await saveOrder(order);
-            } catch(err) {
-                console.error("Error saving order to Firestore:", err);
+            } catch (err) {
+                console.error('Error saving order before SabPaisa redirect:', err);
             }
 
-            // Track Meta Pixel AddPaymentInfo event
+            // Track Meta Pixel AddPaymentInfo event in INR
             try {
                 if (typeof fbq === 'function') {
                     fbq('track', 'AddPaymentInfo', {
-                        value: total,
+                        value: amountToPay,
                         currency: 'INR'
                     });
                 }
-            } catch(e){}
+            } catch (e) {}
 
-            // SabPaisa Gateway Integration
-            const confirmationUrl = `${window.location.origin}/order-confirmation.html?orderId=${encodeURIComponent(orderId)}&amount=${encodeURIComponent(total)}`;
-
-            const rawPhone = (cust.phone || '').trim();
-            const validPhone = (rawPhone.length === 10 && !isNaN(rawPhone)) ? rawPhone : '9999999999';
+            // SabPaisa Gateway API call (exact existing /api/create-payment integration)
+            const confirmationUrl = `${window.location.origin}/order-confirmation.html?orderId=${encodeURIComponent(orderId)}&amount=${encodeURIComponent(amountToPay)}`;
+            const validPhone = rawPhone.length === 10 ? rawPhone : '9999999999';
+            const finalEmail = (email && email.includes('@')) ? email : `${validPhone}@arkdigital.store`;
 
             try {
                 const response = await fetch('/api/create-payment', {
@@ -505,19 +1489,19 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         orderId: orderId,
-                        amount: total,
+                        amount: amountToPay,
                         redirectUrl: confirmationUrl,
-                        customerName: cust.name || 'Valued Customer',
+                        customerName: name || 'Valued Customer',
                         customerPhone: validPhone,
                         phone: validPhone,
                         mobile: validPhone,
                         customerMobile: validPhone,
                         contactNo: validPhone,
-                        customerEmail: (cust.email && cust.email.includes('@')) ? cust.email : `${validPhone}@arkdigital.store`,
-                        customerAddress: cust.address || '',
-                        customerCity: cust.city || '',
-                        customerState: cust.state || '',
-                        customerPin: cust.pin || '',
+                        customerEmail: finalEmail,
+                        customerAddress: address,
+                        customerCity: city,
+                        customerState: state,
+                        customerPin: pin,
                         items: cart
                     })
                 });
@@ -526,39 +1510,52 @@
                 if (data.success && data.redirectUrl && data.redirectUrl.startsWith('http') && data.redirectUrl.includes('sabpaisa')) {
                     window.location.href = data.redirectUrl;
                 } else {
-                    console.warn("SabPaisa API returned fallback:", data.message);
-                    alert("SabPaisa Gateway temporary issue: " + (data.message || 'Please try clicking Proceed again.'));
-                    if (proceedBtn) {
-                        proceedBtn.disabled = false;
-                        proceedBtn.innerHTML = 'Proceed <span>›</span>';
-                    }
+                    console.warn('SabPaisa API returned fallback:', data.message);
+                    alert('SabPaisa Gateway temporary issue: ' + (data.message || 'Please try clicking Pay again.'));
+                    restorePayButtons();
                 }
             } catch (err) {
-                console.error("SabPaisa Gateway error:", err);
-                alert("Connection error to SabPaisa Gateway. Please click Proceed again to retry.");
-                if (proceedBtn) {
-                    proceedBtn.disabled = false;
-                    proceedBtn.innerHTML = 'Proceed <span>›</span>';
-                }
+                console.error('SabPaisa Gateway error:', err);
+                alert('Connection error to SabPaisa Gateway. Please click Pay again to retry.');
+                restorePayButtons();
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            // Load saved customer data if available
-            try {
-                const cust = JSON.parse(localStorage.getItem('ikko_customer'));
-                if (cust) {
-                    if (cust.name) document.getElementById('cust-name').value = cust.name;
-                    if (cust.phone) document.getElementById('cust-phone').value = cust.phone;
-                    if (cust.pin) document.getElementById('cust-pin').value = cust.pin;
-                    if (cust.city) document.getElementById('cust-city').value = cust.city;
-                    if (cust.state) document.getElementById('cust-state').value = cust.state;
-                    if (cust.address) document.getElementById('cust-address').value = cust.address;
-                    if (cust.area) document.getElementById('cust-area').value = cust.area;
-                }
-            } catch(e){}
+        function restorePayButtons() {
+            const desktopBtn = document.getElementById('desktop-pay-btn');
+            const mobileBtn = document.getElementById('mobile-pay-btn');
+            if (desktopBtn) {
+                desktopBtn.disabled = false;
+                desktopBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span id="desktop-pay-btn-text">Pay Securely via SabPaisa</span>`;
+            }
+            if (mobileBtn) {
+                mobileBtn.disabled = false;
+            }
+            renderCheckoutSummary();
+        }
 
-            goToStep(1);
+        window.addEventListener('resize', () => {
+            const stickyBar = document.getElementById('sticky-bottom-action-bar');
+            if (stickyBar && currentWizardStep === 2) {
+                stickyBar.style.display = window.innerWidth <= 640 ? 'flex' : 'none';
+            }
+        });
+
+        window.addEventListener('load', () => {
+            showWizardStep(1);
+            renderCheckoutSummary();
+            try {
+                const customer = JSON.parse(localStorage.getItem('ikko_customer'));
+                if (customer) {
+                    if (customer.name) document.getElementById('cust-name').value = customer.name;
+                    if (customer.phone) document.getElementById('cust-phone').value = String(customer.phone).replace(/\D/g, '').slice(-10);
+                    if (customer.email) document.getElementById('cust-email').value = customer.email;
+                    if (customer.address) document.getElementById('cust-address').value = customer.address;
+                    if (customer.city) document.getElementById('cust-city').value = customer.city;
+                    if (customer.state) document.getElementById('cust-state').value = customer.state;
+                    if (customer.pin) document.getElementById('cust-pin').value = String(customer.pin).replace(/\D/g, '').slice(0, 6);
+                }
+            } catch (e) {}
         });
     </script>
 </body>

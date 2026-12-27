@@ -4,34 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buy Product | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=200.0">
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2199158620637192');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2199158620637192&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    <link rel="stylesheet" href="style.css?v=300.0">
+    <!-- Firebase SDKs for fast parallel loading and caching -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-    <!-- Header will be rendered here by app-core.js?v=200.0 -->
     <div id="header-placeholder"></div>
 
     <main class="pdp-container">
         <!-- Main Product Information Grid -->
         <div class="pdp-grid" id="product-details-container">
-            <!-- Loading indicator/Dynamic content -->
             <div class="pdp-loading">Loading product details...</div>
         </div>
 
@@ -44,73 +28,54 @@
         </section>
     </main>
 
-    <!-- Footer will be rendered here by app-core.js?v=204.0 -->
     <div id="footer-placeholder"></div>
 
-    <!-- Core Scripts -->
-    <script src="app-core.js?v=204.0"></script>
+    <script src="app-core.js?v=300.0"></script>
     <script>
         let selectedProduct = null;
 
-        // Categorize helper
         function getProductCategory(product) {
             if (product.category) return product.category;
-            const title = product.title.toLowerCase();
-            if (title.includes('ipad') || title.includes('tab')) {
-                return 'tablets';
-            }
-            if (title.includes('airdopes') || title.includes('ufo') || title.includes('earbuds') || title.includes('audio') || title.includes('tws')) {
-                return 'audio';
-            }
-            if (title.includes('smartphone') || title.includes('phone') || product.id === '8270415000010') {
-                return 'smart-phone';
-            }
+            const title = (product.title || '').toLowerCase();
+            if (title.includes('luggage') || title.includes('suitcase')) return 'luggage';
+            if (title.includes('macbook') || title.includes('laptop') || title.includes('ipad') || title.includes('apple watch')) return 'computers';
+            if (title.includes('mini split') || title.includes('security') || title.includes('sewing')) return 'home';
+            if (title.includes('stroller') || title.includes('playard') || title.includes('ride on')) return 'baby-kids';
+            if (title.includes('tv') || title.includes('soundbar') || title.includes('camera') || title.includes('printer')) return 'tv-audio';
+            if (title.includes('tab')) return 'tablets';
+            if (title.includes('airdopes') || title.includes('earbuds') || title.includes('audio')) return 'audio';
             return 'gadgets';
         }
 
-        // Generate Specifications list based on product title
         function generateSpecs(product) {
-            const title = product.title.toLowerCase();
+            const title = (product.title || '').toLowerCase();
             const specs = [];
-            
             if (title.includes('ipad') || title.includes('tab')) {
                 specs.push({ name: 'Device Type', value: 'Tablet / iPad' });
-                specs.push({ name: 'Display Size', value: title.includes('11') ? '11.0 Inch Liquid Retina' : (title.includes('13') ? '13.0 Inch Ultra Retina XDR' : (title.includes('mini') ? '8.3 Inch Liquid Retina' : '10.9 Inch display')) });
-                specs.push({ name: 'Processor', value: title.includes('m2') ? 'Apple M2 Chip' : (title.includes('m4') ? 'Apple M4 Chip' : (title.includes('a14') ? 'A14 Bionic chip' : 'Octa-Core Processor')) });
-                specs.push({ name: 'Storage Capacity', value: title.includes('256gb') ? '256 GB ROM' : (title.includes('512gb') ? '512 GB ROM' : '64 GB ROM') });
-                specs.push({ name: 'Camera system', value: '12MP Front Camera / 12MP Back Camera' });
-                specs.push({ name: 'Connectivity', value: title.includes('cellular') || title.includes('5g') ? 'Wi-Fi 6E + 5G Cellular' : 'Wi-Fi 6 / Bluetooth 5.0' });
-            } else if (title.includes('airdopes') || title.includes('ufo') || title.includes('earbuds') || title.includes('audio')) {
-                specs.push({ name: 'Device Type', value: 'TWS Wireless Earbuds' });
-                specs.push({ name: 'Playtime', value: title.includes('411') ? 'Up to 17.5 Hours' : (title.includes('148') ? 'Up to 42 Hours' : (title.includes('ufo') ? 'Up to 48 Hours' : 'Up to 20 Hours')) });
-                specs.push({ name: 'Active Noise Cancellation', value: title.includes('anc') || title.includes('411') ? 'Yes (Up to 25dB ANC)' : 'No (Passive Isolation)' });
-                specs.push({ name: 'Drivers', value: title.includes('10mm') || title.includes('175') ? '10mm Bass Drivers' : (title.includes('8mm') ? '8mm Dynamic Drivers' : '13mm Titanium Drivers') });
-                specs.push({ name: 'Water Resistance', value: title.includes('ipx7') ? 'IPX7 Sweat & Water Resistant' : 'IPX4 Splash Shield' });
-                specs.push({ name: 'Mic Quality', value: 'Quad Mics with ENx™ Technology' });
+                specs.push({ name: 'Display Size', value: title.includes('11') ? '11.0 Inch Liquid Retina' : (title.includes('13') ? '13.0 Inch Ultra Retina XDR' : (title.includes('mini') ? '8.5 Inch OLED Display' : '10.9 Inch Display')) });
+                specs.push({ name: 'Storage Capacity', value: title.includes('256gb') ? '256 GB ROM' : (title.includes('512gb') ? '512 GB ROM' : '128 GB ROM') });
             } else {
-                // Smartphone / Default
                 specs.push({ name: 'Device Type', value: 'Card-Sized AI Smartphone' });
-                specs.push({ name: 'Processor', value: 'Advanced AI Core' });
-                specs.push({ name: 'Dimensions', value: '85.6mm x 54mm (Credit Card size)' });
-                specs.push({ name: 'Main Feature', value: 'Built-in Chat GPT / AI Voice assistant' });
-                specs.push({ name: 'Battery', value: 'All-Day battery optimization' });
+                specs.push({ name: 'Processor', value: 'MediaTek MT8781 Octa-core AI Core' });
+                specs.push({ name: 'Dimensions', value: '86mm x 72mm x 8.9mm (Card-Sized)' });
+                specs.push({ name: 'Camera', value: '50MP Sony 180° Rotating Flip Camera' });
+                specs.push({ name: 'Warranty', value: '1-Year Manufacturer Warranty' });
             }
-            
             return specs;
         }
 
-        // Change PDP main preview image
         function changeMainImage(src, element) {
+            closeMainVideo();
             const img = document.getElementById('pdp-large-img');
             if (img) {
                 img.src = src;
+                img.style.display = 'block';
                 img.style.transform = 'scale(1)';
                 img.style.transformOrigin = 'center center';
             }
             document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
-            element.classList.add('active');
-            
-            // Reset zoom state on container
+            if (element) element.classList.add('active');
+
             const container = document.querySelector('.pdp-main-image');
             if (container) {
                 container.isZoomed = false;
@@ -118,7 +83,55 @@
             }
         }
 
-        // Initialize professional product image zoom
+        function playMainVideo(videoIdx, element) {
+            if (!selectedProduct || !Array.isArray(selectedProduct.videos) || !selectedProduct.videos[videoIdx]) return;
+            const vidObj = selectedProduct.videos[videoIdx];
+            const img = document.getElementById('pdp-large-img');
+            const stage = document.getElementById('pdp-video-stage');
+            const videoEl = document.getElementById('pdp-main-video');
+            const titleEl = document.getElementById('pdp-video-title');
+            const floatBtn = document.getElementById('pdp-watch-video-pill');
+            const container = document.querySelector('.pdp-main-image');
+
+            if (img) img.style.display = 'none';
+            if (floatBtn) floatBtn.style.display = 'none';
+            if (container) {
+                container.isZoomed = false;
+                container.style.cursor = 'default';
+            }
+            if (titleEl) titleEl.innerText = vidObj.title || 'Product Video';
+            if (stage) stage.style.display = 'flex';
+            if (videoEl) {
+                videoEl.poster = vidObj.poster || selectedProduct.image || '';
+                videoEl.src = vidObj.url;
+                videoEl.load();
+                videoEl.play().catch(() => {});
+            }
+
+            document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                const vThumb = document.getElementById('pdp-video-thumb-' + videoIdx);
+                if (vThumb) vThumb.classList.add('active');
+            }
+        }
+
+        function closeMainVideo() {
+            const stage = document.getElementById('pdp-video-stage');
+            const videoEl = document.getElementById('pdp-main-video');
+            const img = document.getElementById('pdp-large-img');
+            const floatBtn = document.getElementById('pdp-watch-video-pill');
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.removeAttribute('src');
+                videoEl.load();
+            }
+            if (stage) stage.style.display = 'none';
+            if (img) img.style.display = 'block';
+            if (floatBtn) floatBtn.style.display = 'inline-flex';
+        }
+
         function initProductImageZoom() {
             const container = document.querySelector('.pdp-main-image');
             const img = document.getElementById('pdp-large-img');
@@ -130,21 +143,22 @@
                 const rect = container.getBoundingClientRect();
                 const clientX = e.touches ? e.touches[0].clientX : e.clientX;
                 const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                
                 const x = ((clientX - rect.left) / rect.width) * 100;
                 const y = ((clientY - rect.top) / rect.height) * 100;
-                
                 img.style.transformOrigin = `${x}% ${y}%`;
             };
 
-            // Desktop Hover Events
             container.addEventListener('mouseenter', () => {
-                if (!container.isZoomed) {
-                    img.style.transform = 'scale(2)';
-                }
+                const vStage = document.getElementById('pdp-video-stage');
+                if (vStage && vStage.style.display !== 'none') return;
+                if (!container.isZoomed) img.style.transform = 'scale(2)';
             });
 
-            container.addEventListener('mousemove', handleMove);
+            container.addEventListener('mousemove', (e) => {
+                const vStage = document.getElementById('pdp-video-stage');
+                if (vStage && vStage.style.display !== 'none') return;
+                handleMove(e);
+            });
 
             container.addEventListener('mouseleave', () => {
                 if (!container.isZoomed) {
@@ -153,10 +167,11 @@
                 }
             });
 
-            // Click Toggle Event (Mobile tap-to-zoom / Desktop click-to-lock zoom)
             container.addEventListener('click', (e) => {
+                const vStage = document.getElementById('pdp-video-stage');
+                if (vStage && vStage.style.display !== 'none') return;
                 if (e.target !== container && e.target !== img) return;
-                
+
                 container.isZoomed = !container.isZoomed;
                 if (container.isZoomed) {
                     img.style.transform = 'scale(2)';
@@ -176,7 +191,6 @@
         async function handleBuyNow() {
             const qty = parseInt(document.getElementById('pdp-qty').value) || 1;
             await addToCart(selectedProduct.id, qty);
-            // Redirect straight to checkout
             window.location.href = 'checkout.html';
         }
 
@@ -197,26 +211,26 @@
                 if (p.description) p.description = p.description.replace(/\u00a0/g, ' ').replace(/&nbsp;/g, ' ');
                 return p;
             });
-            
-            selectedProduct = products.find(p => String(p.id) === String(productId));
-            if (!selectedProduct) {
-                // Fallback to first product if none selected or invalid ID
-                selectedProduct = products[0];
-            }
 
-            // Set page title
+            selectedProduct = products.find(p => String(p.id) === String(productId)) || products[0];
+            if (!selectedProduct) return;
+
             document.title = `${selectedProduct.title} | IKKO DIGITAL`;
 
-            const priceNum = parsePrice(selectedProduct.price) || 999;
-            const compareNum = parsePrice(selectedProduct.comparePrice) || 59900;
-            const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
-            
-            const specs = selectedProduct.specs && Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0 ? selectedProduct.specs : generateSpecs(selectedProduct);
+            const priceNum = parsePrice(selectedProduct.price) || 0;
+            const compareNum = parsePrice(selectedProduct.comparePrice) || 0;
+            const hasDiscount = compareNum > priceNum && priceNum > 0;
+            const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
 
-            // Setup gallery images
-            let galleryImages = selectedProduct.images && selectedProduct.images.length > 0 ? selectedProduct.images : [selectedProduct.image];
-            
-            // Build spec table rows
+            const specs = selectedProduct.specs && Array.isArray(selectedProduct.specs) && selectedProduct.specs.length > 0
+                ? selectedProduct.specs
+                : generateSpecs(selectedProduct);
+
+            const galleryImages = selectedProduct.images && selectedProduct.images.length > 0
+                ? selectedProduct.images
+                : [selectedProduct.image];
+            const productVideos = Array.isArray(selectedProduct.videos) ? selectedProduct.videos : [];
+
             const specRows = specs.map(s => `
                 <tr>
                     <td class="spec-name">${s.name}</td>
@@ -224,107 +238,44 @@
                 </tr>
             `).join('');
 
-            // Build custom description
-            let descriptionHtml = '';
-            
-            // Determine category details based on product title
-            const titleLower = selectedProduct.title.toLowerCase();
-            const isTablet = titleLower.includes('ipad') || titleLower.includes('tablet') || titleLower.includes('tab');
-            const isAudio = titleLower.includes('airdopes') || titleLower.includes('earbuds') || titleLower.includes('audio') || titleLower.includes('tws') || titleLower.includes('ufo');
-            
-            let highlights = [];
-            let inTheBox = [];
-            let detailParagraph = selectedProduct.description || '';
-            
-            if (isTablet) {
-                highlights = [
-                    "🚀 <strong>Next-Gen Performance:</strong> Powered by premium chips (M-series / Bionic / Snapdragon) for effortless multitasking, gaming, and creative tasks.",
-                    "🎬 <strong>Cinematic Visual Display:</strong> High-resolution Liquid Retina / AMOLED display with anti-reflective coating and vibrant color accuracy.",
-                    "📸 <strong>Pro Camera Setup:</strong> Features advanced front and back cameras optimized for high-quality video calls, document scanning, and recording.",
-                    "🔋 <strong>All-Day Battery Life:</strong> Highly efficient hardware-software integration delivers up to 10+ hours of continuous usage on a single charge."
-                ];
-                inTheBox = ["Tablet Device", "USB-C Charging Cable", "Fast Charging Adapter", "User Manual & Quick Start Guide"];
-                if (!detailParagraph) {
-                    detailParagraph = `Elevate your digital lifestyle with the genuine ${selectedProduct.title}. Combining cutting-edge processing power with an ultra-vivid display, this tablet is the ultimate tool for both creative professionals and entertainment enthusiasts. Enjoy a seamless experience whether drawing, streaming movies, or editing files on the go.`;
-                }
-            } else if (isAudio) {
-                highlights = [
-                    "🎵 <strong>Immersive Soundscape:</strong> Precision-tuned acoustic drivers deliver deep bass, clear mids, and sparkling highs.",
-                    "📞 <strong>Crystal-Clear Calls:</strong> Advanced environmental noise cancellation isolates your voice from background noise.",
-                    "⚡ <strong>ASAP™ Fast Charge:</strong> Pocket-sized charging case provides hours of playback from just a quick 10-minute charge.",
-                    "💧 <strong>Sweat & Splash Proof:</strong> IPX-rated water resistance protects against rain, sweat, and splashes during intense workouts."
-                ];
-                inTheBox = ["Wireless Earbuds (L & R)", "Pocket Charging Case", "Multiple Silicone Ear Tips (S/M/L)", "Type-C Charging Cable"];
-                if (!detailParagraph) {
-                    detailParagraph = `Immerse yourself in pure auditory bliss with the ${selectedProduct.title}. Featuring advanced Bluetooth connectivity, ergonomic fit, and deep bass delivery, these earbuds are designed to accompany you through long calls, rigorous workouts, and everyday commutes with absolute ease.`;
-                }
-            } else {
-                // Smartphone or default
-                highlights = [
-                    "🚀 <strong>Smart Processor:</strong> Blazing-fast performance with intelligent AI computing for smooth gaming and app usage.",
-                    "📱 <strong>Ergonomic Compact Design:</strong> A high-density screen fitted into a sleek, pocket-friendly form factor that feels premium in hand.",
-                    "🔋 <strong>Optimized Power Management:</strong> High-capacity battery combined with battery saver modes for all-day reliability.",
-                    "🛡️ <strong>Secure Authentication:</strong> Fast and reliable biometric security for secure login and data privacy."
-                ];
-                inTheBox = ["Smartphone Device", "Sleek Protective Case", "Type-C Charge Cable", "Sim Ejector Tool", "Quick Setup Guide"];
-                if (!detailParagraph) {
-                    detailParagraph = `Experience the future of pocket computing with the ${selectedProduct.title}. A perfect balance of compact aesthetics and powerful hardware, this device is engineered to provide premium phone capabilities, high-speed connectivity, and an elegant interface for your daily productivity.`;
-                }
-            }
-
-            if (selectedProduct.description) {
-                descriptionHtml = `
-                    <div class="rich-pdp-description">
-                        ${selectedProduct.description}
-                    </div>
-                `;
-            } else {
-                descriptionHtml = `
-                    <div class="rich-pdp-description">
-                        <p class="pdp-intro-para">${detailParagraph}</p>
-                        
-                        <div class="pdp-features-grid">
-                            <div class="pdp-feature-card">
-                                <span class="feat-icon">🚚</span>
-                                <span class="feat-text">Free Shipping</span>
-                            </div>
-                            <div class="pdp-feature-card">
-                                <span class="feat-icon">🛡️</span>
-                                <span class="feat-text">Brand Warranty</span>
-                            </div>
-                            <div class="pdp-feature-card">
-                                <span class="feat-icon">🔄</span>
-                                <span class="feat-text">Easy Returns</span>
-                            </div>
-                        </div>
-
-                        <div class="pdp-desc-section">
-                            <h4>🔑 Product Highlights</h4>
-                            <ul class="pdp-highlights-list">
-                                ${highlights.map(h => `<li>${h}</li>`).join('')}
-                            </ul>
-                        </div>
-
-                        <div class="pdp-desc-section">
-                            <h4>📦 What's in the Box</h4>
-                            <ul class="pdp-box-list">
-                                ${inTheBox.map(item => `<li><span class="check-bullet">✓</span> ${item}</li>`).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                `;
-            }
+            const descriptionHtml = `
+                <div class="rich-pdp-description">
+                    ${selectedProduct.description || ''}
+                </div>
+            `;
 
             container.innerHTML = `
-                <!-- Left Image Gallery Column -->
+                <!-- Left Image & Video Gallery Column -->
                 <div class="pdp-images">
                     <div class="pdp-main-image">
-                        <img src="${selectedProduct.image}" id="pdp-large-img" alt="${selectedProduct.title}">
+                        <img src="${selectedProduct.image}" id="pdp-large-img" alt="${selectedProduct.title}" ${selectedProduct.localFallbackImage ? `onerror="this.onerror=null;this.src='${selectedProduct.localFallbackImage}'"` : ''}>
+                        ${productVideos.length > 0 ? `
+                            <button type="button" id="pdp-watch-video-pill" class="pdp-watch-video-pill" onclick="event.stopPropagation(); playMainVideo(0);">
+                                <span class="wv-play-dot">▶</span>
+                                Watch Video${productVideos.length > 1 ? ` (${productVideos.length})` : ''}
+                            </button>
+                            <div id="pdp-video-stage" class="pdp-video-stage" style="display: none;">
+                                <video id="pdp-main-video" controls playsinline preload="metadata" referrerpolicy="no-referrer"></video>
+                                <div class="pdp-video-bar">
+                                    <span id="pdp-video-title">Product Video</span>
+                                    <button type="button" onclick="event.stopPropagation(); closeMainVideo(); document.querySelector('.pdp-thumb')?.classList.add('active');">✕ Back to Photos</button>
+                                </div>
+                            </div>
+                        ` : ''}
                     </div>
                     <div class="pdp-thumbnails">
                         ${galleryImages.map((img, idx) => `
                             <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
                                 <img src="${img}" alt="Thumbnail ${idx + 1}">
+                            </div>
+                        `).join('')}
+                        ${productVideos.map((vid, vIdx) => `
+                            <div class="pdp-thumb pdp-video-thumb" id="pdp-video-thumb-${vIdx}" onclick="playMainVideo(${vIdx}, this)" title="${vid.title || 'Play Product Video'}">
+                                <img src="${vid.poster || selectedProduct.image}" alt="Video ${vIdx + 1}">
+                                <span class="pdp-vthumb-overlay">
+                                    <span class="pdp-vthumb-play">▶</span>
+                                    <span class="pdp-vthumb-label">VIDEO</span>
+                                </span>
                             </div>
                         `).join('')}
                     </div>
@@ -333,20 +284,20 @@
                 <!-- Right Info and Buy Actions Column -->
                 <div class="pdp-info">
                     <h1 class="pdp-title">${selectedProduct.title}</h1>
-                    
+
                     <div class="pdp-vendor" style="font-size: 0.9rem; color: #888; margin-top: 5px; margin-bottom: 12px; font-family: var(--font-body);">
-                        by <span class="vendor-name" style="color: #007c8f; font-weight: 600; text-transform: uppercase;">${selectedProduct.vendor || 'RELIANCE DIGITAL'}</span>
+                        by <span class="vendor-name" style="color: #007c8f; font-weight: 600; text-transform: uppercase;">${selectedProduct.brand || selectedProduct.vendor || 'IKKO DIGITAL'}</span>
                     </div>
-                    
+
                     <div class="pdp-reviews">
                         <span class="stars">★★★★★</span>
-                        <span class="review-count">4.9 / 5 (182 Customer Reviews)</span>
+                        <span class="review-count">${selectedProduct.rating ? `${selectedProduct.rating} / 5 (${Number(selectedProduct.reviewsCount || 0).toLocaleString('en-IN')} Customer Reviews)` : '4.9 / 5 (182 Customer Reviews)'}</span>
                     </div>
 
                     <div class="pdp-prices">
                         <span class="pdp-sale-price">${selectedProduct.price}</span>
-                        <span class="pdp-compare-price">${selectedProduct.comparePrice}</span>
-                        ${selectedProduct.badge ? `<span class="pdp-badge-save">${selectedProduct.badge}</span>` : `<span class="pdp-badge-save">Save ${percentSaved}%</span>`}
+                        ${hasDiscount ? `<span class="pdp-compare-price">${selectedProduct.comparePrice}</span>` : ''}
+                        ${selectedProduct.badge ? `<span class="pdp-badge-save">${selectedProduct.badge}</span>` : (hasDiscount && percentSaved > 0 ? `<span class="pdp-badge-save">Save ${percentSaved}%</span>` : '')}
                         ${selectedProduct.stockStatus === 'out-of-stock' ? `<span class="pdp-badge-soldout">Sold Out</span>` : ''}
                     </div>
 
@@ -433,14 +384,9 @@
 
             const products = await getProducts();
             const category = getProductCategory(selectedProduct);
-            
-            // Filter out out-of-stock products and the current product
-            const availableProducts = products.filter(p => p.id !== selectedProduct.id && p.stockStatus !== 'out-of-stock');
-            
-            // Try to find products of the same category first
+            const availableProducts = products.filter(p => String(p.id) !== String(selectedProduct.id) && p.stockStatus !== 'out-of-stock');
+
             let related = availableProducts.filter(p => getProductCategory(p) === category);
-            
-            // Fallback: If less than 4 related products, pad with other available products
             if (related.length < 4) {
                 const otherProducts = availableProducts.filter(p => getProductCategory(p) !== category);
                 related = related.concat(otherProducts).slice(0, 4);
@@ -454,35 +400,34 @@
             }
 
             grid.innerHTML = related.map(p => {
-                const priceNum = parsePrice(p.price) || 999;
-                const compareNum = parsePrice(p.comparePrice) || 59900;
-                const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
 
                 let badgeHtml = '';
                 if (p.badge) {
                     badgeHtml = `<span class="card-badge-sale">${p.badge}</span>`;
-                } else {
+                } else if (hasDiscount && percentSaved > 0) {
                     badgeHtml = `<span class="card-badge-sale">Save ${percentSaved}%</span>`;
                 }
-
-                const buttonHtml = `<button class="add-to-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>`;
 
                 return `
                     <article class="product-card" id="card-${p.id}">
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
-                            <img src="${p.image}" alt="${p.title}" loading="lazy">
+                            <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
                         </a>
                         <div class="product-card-info">
                             <div class="product-card-prices">
                                 <span class="product-card-sale-price">${p.price}</span>
-                                <span class="product-card-compare-price">${p.comparePrice}</span>
+                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
                             </div>
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>
                             </h2>
                             <div class="product-card-actions">
-                                ${buttonHtml}
+                                <button class="add-to-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>
                                 <a href="product.html?id=${p.id}" class="view-details-btn" title="View details">
                                     <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
                                 </a>

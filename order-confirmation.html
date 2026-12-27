@@ -4,33 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Confirmed | Thank You | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css?v=200.0">
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2199158620637192');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2199158620637192&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    <link rel="stylesheet" href="style.css?v=300.0">
+    <!-- Firebase SDKs for fast parallel loading and caching -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <style>
         .confirmation-card {
             background-color: white;
-            border-radius: 8px;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
             padding: 40px;
-            max-width: 800px;
-            margin: 40px auto;
+            max-width: 820px;
+            margin: 36px auto;
             font-family: var(--font-body);
         }
         .confirmation-success-header {
@@ -40,143 +26,162 @@
         .success-icon-wrap {
             width: 70px;
             height: 70px;
-            background-color: var(--accent-green);
+            background: linear-gradient(135deg, #10b981, #059669);
             color: white;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px auto;
-            box-shadow: 0 4px 10px rgba(72, 187, 120, 0.3);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
         }
         .confirmation-success-header h1 {
             font-family: var(--font-heading);
-            font-size: 2.2rem;
+            font-size: 2rem;
             color: var(--primary);
             margin-bottom: 10px;
         }
         .confirmation-success-header p {
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
         .order-badge-id {
-            background-color: var(--bg-main);
-            border: 1px dashed var(--border-color);
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 1.1rem;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 1rem;
             font-weight: 700;
-            color: var(--accent);
+            color: #059669;
             display: inline-block;
-            margin-top: 10px;
+            margin-top: 12px;
         }
         .confirmation-details-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            padding: 30px 0;
-            margin-bottom: 30px;
+            gap: 28px;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 26px 0;
+            margin-bottom: 26px;
         }
         .details-col h3 {
             font-family: var(--font-heading);
-            font-size: 1rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--primary);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .details-col p {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #4a5568;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #475569;
         }
         .confirmation-items-title {
             font-family: var(--font-heading);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--primary);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
         .confirmation-items-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
         }
         .confirmation-item {
             display: flex;
             align-items: center;
             gap: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
         }
         .confirmation-item img {
             width: 60px;
             height: 60px;
             object-fit: cover;
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-main);
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
         }
-        .confirmation-item-info {
-            flex: 1;
-        }
+        .confirmation-item-info { flex: 1; }
         .confirmation-item-title {
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: var(--primary);
             display: block;
             margin-bottom: 4px;
         }
         .confirmation-item-qty {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
         .confirmation-item-price {
             font-weight: 700;
             color: var(--primary);
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
         .confirmation-totals {
-            margin-top: 25px;
-            background-color: var(--bg-main);
+            margin-top: 22px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
             padding: 20px;
-            border-radius: 6px;
+            border-radius: 12px;
         }
         .totals-row {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
-            font-size: 0.95rem;
-            color: #4a5568;
+            font-size: 0.94rem;
+            color: #475569;
+        }
+        .totals-row.savings {
+            color: #059669;
+            font-weight: 700;
         }
         .totals-row.final {
             margin-bottom: 0;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid var(--border-color);
-            font-size: 1.2rem;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1.5px dashed #cbd5e1;
+            font-size: 1.15rem;
             font-weight: 800;
-            color: var(--accent);
+            color: #0f172a;
+        }
+        .cod-balance-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #fffbeb;
+            border: 1px dashed #f59e0b;
+            border-radius: 10px;
+            color: #92400e;
+            font-weight: 800;
+            font-size: 0.95rem;
         }
         .continue-btn-wrap {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 32px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         .confirm-home-btn {
-            background-color: var(--accent);
+            background: linear-gradient(135deg, #10b981, #059669);
             color: white;
-            padding: 14px 35px;
-            border-radius: 6px;
+            padding: 13px 32px;
+            border-radius: 10px;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.96rem;
             text-decoration: none;
             display: inline-block;
             transition: var(--transition-fast);
-            box-shadow: var(--shadow-glow);
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
         }
         .confirm-home-btn:hover {
-            background-color: #c42424;
             transform: translateY(-2px);
         }
         @media (max-width: 768px) {
@@ -185,48 +190,41 @@
                 gap: 20px;
             }
             .confirmation-card {
-                padding: 20px;
-                margin: 20px;
+                padding: 22px;
+                margin: 18px 12px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header will be rendered here by app-core.js?v=200.0 -->
     <div id="header-placeholder"></div>
 
     <main class="storefront-main" style="min-height: 70vh;">
         <div class="confirmation-card" id="confirmation-content-card">
             <div class="confirmation-success-header">
-                <div class="success-icon-wrap">
-                    <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="3.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-                <h1>Order Confirmed!</h1>
-                <p>Thank you for shopping with us! Your order is being processed.</p>
+                <p style="padding: 30px 0;">Verifying your SabPaisa payment status...</p>
             </div>
         </div>
     </main>
 
-    <!-- Footer will be rendered here by app-core.js?v=204.0 -->
     <div id="footer-placeholder"></div>
 
-    <!-- Core Scripts -->
-    <script src="app-core.js?v=204.0"></script>
+    <script src="app-core.js?v=300.0"></script>
     <script>
         function safeGetOrders() {
             if (typeof window.getOrders === 'function') {
-                try { return window.getOrders(); } catch(e){}
+                try { return window.getOrders(); } catch (e) {}
             }
-            try { return JSON.parse(localStorage.getItem('ikko_orders')) || []; } catch(e) { return []; }
+            try { return JSON.parse(localStorage.getItem('ikko_orders')) || []; } catch (e) { return []; }
         }
 
         function safeFormatPrice(num) {
             if (typeof window.formatPrice === 'function') {
-                try { return window.formatPrice(num); } catch(e){}
+                try { return window.formatPrice(num); } catch (e) {}
             }
             const val = parseFloat(num) || 0;
-            return '₹' + val.toFixed(2);
+            return '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         async function renderConfirmation() {
@@ -237,7 +235,6 @@
             let orderId = urlParams.get('orderId') || urlParams.get('client_txn_id') || urlParams.get('merchant_txn_id');
 
             if (!orderId) {
-                // Fallback to the latest order placed on this browser if no ID is passed in the URL redirect
                 const orders = safeGetOrders();
                 if (orders.length > 0) {
                     orderId = orders[orders.length - 1].id;
@@ -248,7 +245,7 @@
                 card.innerHTML = `
                     <div style="text-align: center; padding: 40px 0;">
                         <h2 style="color: var(--accent); font-family: var(--font-heading);">No Order Information Found</h2>
-                        <p style="color: var(--text-muted); margin: 15px 0 30px 0;">We could not locate this order. If you just placed an order, please check your home page.</p>
+                        <p style="color: var(--text-muted); margin: 15px 0 30px 0;">We could not locate this order. If you just placed an order, please check your account page.</p>
                         <a href="index.html" class="confirm-home-btn">Return to Storefront</a>
                     </div>
                 `;
@@ -259,13 +256,12 @@
             let orderIndex = orders.findIndex(o => o.id === orderId);
             let order = orderIndex !== -1 ? orders[orderIndex] : null;
 
-            // Reconstruct order object instantly with saved customer details & cart items if not cached in orders array
             if (!order) {
                 let savedCust = {};
-                try { savedCust = JSON.parse(localStorage.getItem('ikko_customer')) || {}; } catch(e){}
+                try { savedCust = JSON.parse(localStorage.getItem('ikko_customer')) || {}; } catch (e) {}
 
                 let savedCart = [];
-                try { savedCart = JSON.parse(localStorage.getItem('ikko_cart')) || []; } catch(e){}
+                try { savedCart = JSON.parse(localStorage.getItem('ikko_cart')) || []; } catch (e) {}
 
                 const amountParam = parseFloat(urlParams.get('amount') || '999');
                 const txnId = urlParams.get('transaction_id') || urlParams.get('spTxnId') || urlParams.get('client_txn_id') || 'SabPaisa Verified';
@@ -285,11 +281,12 @@
                         pin: savedCust.pin || ''
                     },
                     items: savedCart,
+                    payableNow: amountParam,
                     total: amountParam
                 };
             }
 
-            // Asynchronously sync order details from Firestore in background (non-blocking)
+            // Background sync from Firestore
             (async function syncOrderDataInBackground() {
                 try {
                     const db = await Promise.race([
@@ -301,8 +298,7 @@
                         if (doc.exists && doc.data()) {
                             const remoteOrder = doc.data();
                             if (remoteOrder.items && remoteOrder.items.length > 0) {
-                                order.items = remoteOrder.items;
-                                order.customer = remoteOrder.customer || order.customer;
+                                order = { ...order, ...remoteOrder };
                                 const currentPgStatus = (urlParams.get('status') || '').toUpperCase();
                                 if (currentPgStatus.includes('SUCCESS') || currentPgStatus === '0000') {
                                     renderSuccessUI(order);
@@ -310,17 +306,15 @@
                             }
                         }
                     }
-                } catch(e){}
+                } catch (e) {}
             })();
 
-            // Render different layouts depending on verified status
             function renderSuccessUI(order) {
-                // Ensure customer details and items are populated from local storage if missing
                 let savedCust = {};
-                try { savedCust = JSON.parse(localStorage.getItem('ikko_customer')) || {}; } catch(e){}
+                try { savedCust = JSON.parse(localStorage.getItem('ikko_customer')) || {}; } catch (e) {}
 
                 let savedCart = [];
-                try { savedCart = JSON.parse(localStorage.getItem('ikko_cart')) || []; } catch(e){}
+                try { savedCart = JSON.parse(localStorage.getItem('ikko_cart')) || []; } catch (e) {}
 
                 if ((!order.customer || !order.customer.name || order.customer.name === 'Valued Customer') && savedCust.name) {
                     order.customer = {
@@ -337,17 +331,13 @@
                     order.items = savedCart;
                 }
 
-                // Fire Meta Pixel purchase tracking (handles de-duplication inside app-core)
                 if (typeof window.trackPurchaseEvent === 'function') {
                     window.trackPurchaseEvent(order);
                 }
-                
-                // Run diagnostic update
-                setTimeout(updatePixelDiagnostics, 500);
 
                 const itemsHtml = (order.items && order.items.length > 0) ? order.items.map(item => `
                     <div class="confirmation-item">
-                        <img src="${item.image || 'https://via.placeholder.com/60'}" alt="${item.title}">
+                        <img src="${item.image || ''}" alt="${item.title}">
                         <div class="confirmation-item-info">
                             <span class="confirmation-item-title">${item.title}</span>
                             <span class="confirmation-item-qty">Quantity: ${item.qty}</span>
@@ -357,24 +347,25 @@
                 `).join('') : `
                     <div class="confirmation-item">
                         <div class="confirmation-item-info">
-                            <span class="confirmation-item-title">IKKO Digital Product Pack</span>
+                            <span class="confirmation-item-title">IKKO Digital Order</span>
                             <span class="confirmation-item-qty">Quantity: 1</span>
                         </div>
-                        <span class="confirmation-item-price">${safeFormatPrice(order.total)}</span>
+                        <span class="confirmation-item-price">${safeFormatPrice(order.payableNow || order.total)}</span>
                     </div>
                 `;
 
-                const formattedSubtotal = safeFormatPrice(order.total);
-                let paymentText = order.paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'SabPaisa PG Payment';
-                let statusText = order.paymentMethod === 'cod' ? 'Awaiting Delivery' : 'Paid & Confirmed';
+                const isPartial = order.paymentPlan === 'partial' && Number(order.codRemaining) > 0;
+                const isFullDiscount = order.paymentPlan === 'full' && Number(order.fullPayDiscount) > 0;
+                const paidAmount = isPartial ? (order.payableNow || order.total) : (order.payableNow || order.total);
+                const planLabel = order.paymentPlanLabel || (isPartial ? 'Partial Payment (30% Advance + 70% COD)' : 'Full Payment via SabPaisa');
 
                 card.innerHTML = `
                     <div class="confirmation-success-header">
                         <div class="success-icon-wrap">
-                            <svg viewBox="0 0 24 24" width="40" height="40" stroke="currentColor" stroke-width="3.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg viewBox="0 0 24 24" width="38" height="38" stroke="currentColor" stroke-width="3.5" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         </div>
                         <h1>Order Confirmed!</h1>
-                        <p>Thank you for shopping with us, <strong>${order.customer.name}</strong>! Your order is being processed.</p>
+                        <p>Thank you for shopping with us, <strong>${order.customer.name}</strong>! Your SabPaisa payment has been verified.</p>
                         <div class="order-badge-id">Order ID: ${order.id}</div>
                     </div>
 
@@ -384,16 +375,17 @@
                             <p>
                                 <strong>${order.customer.name}</strong><br>
                                 ${order.customer.address}<br>
-                                ${order.customer.city}, ${order.customer.state} - ${order.customer.pin}<br>
-                                📞 Phone: ${order.customer.phone}
+                                ${order.customer.city ? `${order.customer.city}, ` : ''}${order.customer.state || ''} ${order.customer.pin ? `- ${order.customer.pin}` : ''}<br>
+                                📞 Mobile: ${order.customer.phone}
                             </p>
                         </div>
                         <div class="details-col">
-                            <h3>Billing & Payment</h3>
+                            <h3>Payment &amp; Delivery</h3>
                             <p>
-                                <strong>Method:</strong> ${paymentText}<br>
-                                <strong>Status:</strong> ${statusText}<br>
-                                <strong>Expected Delivery:</strong> Your order will be delivered next 7 days
+                                <strong>Gateway:</strong> SabPaisa Payment Gateway<br>
+                                <strong>Plan:</strong> ${planLabel}<br>
+                                <strong>Status:</strong> ${isPartial ? '30% Advance Paid • 70% COD' : 'Paid &amp; Confirmed'}<br>
+                                <strong>Delivery:</strong> Express Shipping (5–7 Days)
                             </p>
                         </div>
                     </div>
@@ -405,157 +397,72 @@
 
                     <div class="confirmation-totals">
                         <div class="totals-row">
-                            <span>Subtotal</span>
-                            <span>${formattedSubtotal}</span>
+                            <span>Order Subtotal</span>
+                            <span>${safeFormatPrice(order.originalSubtotal || order.total)}</span>
                         </div>
+                        ${isFullDiscount ? `
+                        <div class="totals-row savings">
+                            <span>Extra 10% Full-Pay Discount</span>
+                            <span>-${safeFormatPrice(order.fullPayDiscount)}</span>
+                        </div>` : ''}
                         <div class="totals-row">
-                            <span>Shipping</span>
-                            <span style="color: var(--accent-green); font-weight: bold;">FREE</span>
+                            <span>Pan-India Shipping</span>
+                            <span style="color: #059669; font-weight: 800;">FREE</span>
                         </div>
                         <div class="totals-row final">
-                            <span>Total Amount Paid</span>
-                            <span>${formattedSubtotal}</span>
+                            <span>${isPartial ? 'Paid Now via SabPaisa (30% Advance)' : 'Total Paid via SabPaisa'}</span>
+                            <span style="color: #059669;">${safeFormatPrice(paidAmount)}</span>
                         </div>
+                        ${isPartial ? `
+                        <div class="cod-balance-banner">
+                            <span>💵 Remaining Cash on Delivery (70% COD)</span>
+                            <span>${safeFormatPrice(order.codRemaining)}</span>
+                        </div>` : ''}
                     </div>
 
-                    <div class="continue-btn-wrap" style="margin-bottom: 25px;">
+                    <div class="continue-btn-wrap">
+                        <a href="account.html" class="confirm-home-btn" style="background: #0f172a;">Track in My Account</a>
                         <a href="index.html" class="confirm-home-btn">Continue Shopping</a>
                     </div>
-                    
-                    <!-- Meta Pixel Diagnostic Box (Hidden by default for customers, visible only if URL contains &debug=true or &test=true) -->
-                    <div class="pixel-diagnostic-box" id="pixel-diag-box" style="display: none; margin-top: 30px; padding: 15px; border-radius: 8px; background-color: #f7fafc; border: 1px solid #e2e8f0; font-size: 0.85rem; font-family: monospace; color: #4a5568; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto; box-shadow: var(--shadow-sm);">
-                        <strong style="color: #2d3748; display: block; margin-bottom: 8px; font-size: 0.9rem;">🔍 Meta Pixel Diagnostic Console</strong>
-                        <div style="margin-bottom: 4px;">Target Pixel ID: <span style="color: #2b6cb0; font-weight: 700;">2199158620637192</span></div>
-                        <div style="margin-bottom: 4px;">Library Load: <span id="diag-lib-status" style="font-weight: 700; color: #d69e2e;">Checking...</span></div>
-                        <div style="margin-bottom: 4px;">Purchase Event: <span id="diag-event-status" style="font-weight: 700; color: #d69e2e;">Verifying...</span></div>
-                        <div id="diag-details-row" style="margin-top: 8px; font-size: 0.75rem; color: #718096; line-height: 1.4; border-top: 1px dashed #e2e8f0; padding-top: 8px;">
-                            Initializing verification checks...
-                        </div>
-                    </div>
                 `;
-            }
-
-            function updatePixelDiagnostics() {
-                const libStatusEl = document.getElementById('diag-lib-status');
-                const eventStatusEl = document.getElementById('diag-event-status');
-                const detailsEl = document.getElementById('diag-details-row');
-                const diagBox = document.getElementById('pixel-diag-box');
-                
-                if (!libStatusEl || !eventStatusEl || !detailsEl || !diagBox) return;
-                
-                const urlParams = new URLSearchParams(window.location.search);
-                const isDebug = urlParams.get('debug') === 'true' || urlParams.get('test') === 'true';
-                if (isDebug) {
-                    diagBox.style.display = 'block';
-                }
-                
-                const status = window.pixelStatus || {};
-                const fbScriptLoaded = (typeof fbq === 'function' && fbq.version);
-                
-                if (fbScriptLoaded) {
-                    libStatusEl.innerText = 'Active (Loaded Successfully)';
-                    libStatusEl.style.color = '#38a169'; // Green
-                } else if (typeof fbq === 'function') {
-                    libStatusEl.innerText = 'Stub Active (Real Script Blocked/Failed)';
-                    libStatusEl.style.color = '#dd6b20'; // Orange
-                } else {
-                    libStatusEl.innerText = 'Blocked / Failed to Load';
-                    libStatusEl.style.color = '#e53e3e'; // Red
-                }
-                
-                if (status.fired === 'SUCCESS') {
-                    eventStatusEl.innerText = 'SUCCESS (Tracked Rs. ' + (status.value || '0') + ')';
-                    eventStatusEl.style.color = '#38a169'; // Green
-                    detailsEl.innerHTML = '✅ Purchase event successfully sent to Meta servers for order: <strong>' + (status.orderId || '') + '</strong>.';
-                } else if (status.fired && status.fired.startsWith('SKIPPED')) {
-                    eventStatusEl.innerText = 'SKIPPED (Duplicate Prevention)';
-                    eventStatusEl.style.color = '#3182ce'; // Blue
-                    detailsEl.innerHTML = 'ℹ️ This order was already tracked in your current browser session. We block duplicate tracking to protect your Ads Manager metrics. (If you want to fire it again, please place a new order).';
-                } else if (status.fired && status.fired.startsWith('FAILED')) {
-                    eventStatusEl.innerText = 'FAILED';
-                    eventStatusEl.style.color = '#e53e3e'; // Red
-                    detailsEl.innerHTML = '❌ Tracking call failed: ' + status.fired;
-                } else {
-                    eventStatusEl.innerText = 'NOT TRIGGERED';
-                    eventStatusEl.style.color = '#e53e3e'; // Red
-                    if (!fbScriptLoaded) {
-                        detailsEl.innerHTML = '⚠️ The purchase event could not be sent because your browser (or adblocker) blocked the connection to <strong>connect.facebook.net</strong>.';
-                    } else {
-                        detailsEl.innerHTML = '⚠️ Purchase tracking failed to trigger. Please check your browser developer tools console (F12) for errors.';
-                    }
-                }
             }
 
             function renderFailedUI(order) {
                 card.innerHTML = `
                     <div style="text-align: center; padding: 40px 0;">
-                        <div style="width: 60px; height: 60px; border-radius: 50%; background-color: #fed7d7; color: #e53e3e; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background-color: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
                             <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="3" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                         </div>
-                        <h2 style="color: #e53e3e; font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800;">Payment Failed!</h2>
+                        <h2 style="color: #dc2626; font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800;">Payment Failed!</h2>
                         <p style="color: var(--text-muted); margin: 15px auto 25px auto; max-width: 380px;">Your transaction could not be authorized by SabPaisa. Please try checkout again.</p>
-                        <div class="order-badge-id" style="margin-bottom: 25px; background-color: #f7fafc; color: var(--text-dark);">Order ID: ${order.id}</div>
-                        <a href="checkout.html" class="confirm-home-btn" style="background-color: var(--accent); color: white; border: none;">Retry Checkout & Payment</a>
-                    </div>
-                `;
-            }
-
-            function renderPendingUI(order) {
-                card.innerHTML = `
-                    <div style="text-align: center; padding: 40px 0;">
-                        <div style="width: 60px; height: 60px; border-radius: 50%; background-color: #feebc8; color: #dd6b20; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
-                            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="3" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                        </div>
-                        <h2 style="color: #dd6b20; font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800;">Payment Awaiting Verification</h2>
-                        <p style="color: var(--text-muted); margin: 15px auto 25px auto; max-width: 480px;">Your payment status is still pending confirmation from CCAvenue. We will process your order as soon as we receive confirmation.</p>
-                        <div class="order-badge-id" style="margin-bottom: 25px; background-color: #f7fafc; color: var(--text-dark);">Order ID: ${order.id}</div>
-                        
-                        <div style="margin-top: 10px; display: flex; justify-content: center; gap: 15px;">
-                            <button onclick="location.reload()" class="confirm-home-btn" style="background-color: var(--accent); color: white; border: none; cursor: pointer;">Refresh Status</button>
-                            <a href="index.html" class="confirm-home-btn" style="background-color: #718096; color: white; border: none;">Return to Storefront</a>
-                        </div>
+                        <div class="order-badge-id" style="margin-bottom: 25px; color: #0f172a;">Order ID: ${order.id}</div><br>
+                        <a href="checkout.html" class="confirm-home-btn">Retry Checkout &amp; Payment</a>
                     </div>
                 `;
             }
 
             async function checkPaymentStatus(orderId, attempt = 1, maxAttempts = 5) {
                 try {
-                    const amountParam = urlParams.get('amount') || (order ? order.total : '');
-                    const checkRes = await fetch(`/api/check-status?orderId=${orderId}&amount=${amountParam}`);
+                    const amountParam = urlParams.get('amount') || (order ? (order.payableNow || order.total) : '');
+                    const checkRes = await fetch(`/api/check-status?orderId=${encodeURIComponent(orderId)}&amount=${encodeURIComponent(amountParam)}`);
                     if (checkRes.ok) {
                         const statusData = await checkRes.json();
                         if (statusData) {
                             const state = (statusData.state || statusData.status || statusData.code || '').toUpperCase();
-                            console.log(`[SabPaisa Status] Parsed state: ${state} for order ${orderId}`);
-                            
                             if (state === 'COMPLETED' || state === 'SUCCESS' || state === 'PAYMENT_SUCCESS') {
-                                order.status = 'pending';
-                                
-                                // Extract UTR/Transaction ID securely
-                                let utrVal = statusData.spTxnId || statusData.traceId || 'SabPaisa Verified';
-                                order.utr = utrVal;
-                                
-                                if (typeof clearCart === 'function') {
-                                    clearCart();
-                                }
-                                
+                                order.status = 'completed';
+                                order.utr = statusData.spTxnId || statusData.traceId || 'SabPaisa Verified';
+                                if (typeof clearCart === 'function') clearCart();
                                 if (typeof window.saveOrder === 'function') {
                                     await window.saveOrder(order);
-                                } else {
-                                    orders[orderIndex] = order;
-                                    localStorage.setItem('ikko_orders', JSON.stringify(orders));
                                 }
                                 renderSuccessUI(order);
                                 return;
                             } else if (state === 'FAILED' || state === 'PAYMENT_ERROR' || state === 'PAYMENT_DECLINED' || state === 'CANCELED' || state === 'CANCELLED' || state === 'EXPIRED') {
                                 order.status = 'cancelled';
                                 order.utr = 'Payment Failed';
-                                
                                 if (typeof window.saveOrder === 'function') {
                                     await window.saveOrder(order);
-                                } else {
-                                    orders[orderIndex] = order;
-                                    localStorage.setItem('ikko_orders', JSON.stringify(orders));
                                 }
                                 renderFailedUI(order);
                                 return;
@@ -563,21 +470,16 @@
                         }
                     }
                 } catch (e) {
-                    console.error("Error checking SabPaisa status:", e);
+                    console.error('Error checking SabPaisa status:', e);
                 }
 
                 if (attempt < maxAttempts) {
-                    setTimeout(() => {
-                        checkPaymentStatus(orderId, attempt + 1, maxAttempts);
-                    }, 3000);
+                    setTimeout(() => checkPaymentStatus(orderId, attempt + 1, maxAttempts), 3000);
                 } else {
                     order.status = 'cancelled';
                     order.utr = 'Payment Failed';
                     if (typeof window.saveOrder === 'function') {
                         await window.saveOrder(order);
-                    } else {
-                        orders[orderIndex] = order;
-                        localStorage.setItem('ikko_orders', JSON.stringify(orders));
                     }
                     renderFailedUI(order);
                 }
@@ -588,83 +490,43 @@
             const respMsg = (urlParams.get('respMsg') || urlParams.get('responseMessage') || urlParams.get('statusMessage') || urlParams.get('spResponseMessage') || urlParams.get('sabpaisaMessage') || '').toUpperCase();
             const pgTxnStatus = (urlParams.get('txnStatus') || '').toUpperCase();
 
-            const hasSuccessIndicator = 
+            const hasSuccessIndicator =
                 pgStatus.includes('SUCCESS') || pgStatus.includes('COMPLETED') || pgStatus === '0000' ||
                 respMsg.includes('SUCCESS') || respMsg.includes('COMPLETED') ||
                 pgTxnStatus.includes('SUCCESS') || pgTxnStatus.includes('COMPLETED');
 
-            const hasFailedIndicator = 
+            const hasFailedIndicator =
                 pgStatus.includes('FAIL') || pgStatus.includes('DECLINE') || pgStatus.includes('CANCEL') || pgStatus.includes('TIMEOUT') || pgStatus.includes('EXPIRED') || pgStatus.includes('ABANDON') || pgStatus === '0300' || pgStatus === '0100' ||
                 respMsg.includes('FAIL') || respMsg.includes('DECLINE') || respMsg.includes('CANCEL') || respMsg.includes('TIMEOUT') || respMsg.includes('EXPIRED') ||
                 pgTxnStatus.includes('FAIL') || pgTxnStatus.includes('CANCEL') || pgTxnStatus.includes('TIMEOUT') || pgTxnStatus.includes('EXPIRED');
 
-            if (hasSuccessIndicator) {
-                if (orderIndex === -1) {
-                    const amountParam = parseFloat(urlParams.get('amount') || '999');
-                    const txnId = urlParams.get('transaction_id') || urlParams.get('spTxnId') || urlParams.get('client_txn_id') || 'SabPaisa Verified';
-
-                    order = {
-                        id: orderId,
-                        date: new Date().toISOString(),
-                        status: 'completed',
-                        paymentMethod: 'sabpaisa',
-                        utr: txnId,
-                        customer: {
-                            name: 'Valued Customer',
-                            phone: '',
-                            address: 'SabPaisa PG Redirect',
-                            city: '',
-                            state: '',
-                            pin: ''
-                        },
-                        items: [],
-                        total: amountParam
-                    };
-                } else {
-                    order = orders[orderIndex];
-                    order.status = 'completed';
-                    const txnId = urlParams.get('transaction_id') || urlParams.get('spTxnId') || urlParams.get('client_txn_id');
-                    if (txnId) order.utr = txnId;
-                }
-
-                if (typeof clearCart === 'function') {
-                    clearCart();
-                }
-
-                // Render Success UI immediately (0.00 seconds)
+            // If viewing an already-confirmed order from account.html without PG failure flags
+            if (!hasSuccessIndicator && !hasFailedIndicator && order && ['completed', 'pending', 'success', 'delivered'].includes(String(order.status || '').toLowerCase()) && !urlParams.get('amount')) {
                 renderSuccessUI(order);
+                return;
+            }
 
-                // Save order asynchronously in background
-                if (typeof window.saveOrder === 'function') {
-                    window.saveOrder(order);
-                } else {
-                    const localOrders = getOrders();
-                    if (orderIndex === -1) {
-                        localOrders.push(order);
-                    } else {
-                        localOrders[orderIndex] = order;
-                    }
-                    localStorage.setItem('ikko_orders', JSON.stringify(localOrders));
-                }
+            if (hasSuccessIndicator) {
+                order.status = 'completed';
+                const txnId = urlParams.get('transaction_id') || urlParams.get('spTxnId') || urlParams.get('client_txn_id');
+                if (txnId) order.utr = txnId;
+                if (typeof clearCart === 'function') clearCart();
+                renderSuccessUI(order);
+                if (typeof window.saveOrder === 'function') window.saveOrder(order);
                 return;
             }
 
             if (hasFailedIndicator) {
                 if (order) {
                     order.status = 'cancelled';
-                    order.utr = pgStatus.includes('TIMEOUT') || respMsg.includes('TIMEOUT') ? 'Payment Timed Out' : 'Payment Failed';
-                    if (typeof window.saveOrder === 'function') {
-                        window.saveOrder(order);
-                    } else {
-                        orders[orderIndex] = order;
-                        localStorage.setItem('ikko_orders', JSON.stringify(orders));
-                    }
+                    order.utr = (pgStatus.includes('TIMEOUT') || respMsg.includes('TIMEOUT')) ? 'Payment Timed Out' : 'Payment Failed';
+                    if (typeof window.saveOrder === 'function') window.saveOrder(order);
                 }
                 renderFailedUI(order);
                 return;
             }
 
-            // Default for unverified redirects: Check SabPaisa Payment Status API first before rendering Success UI
+            // Default for unverified redirects: verify via SabPaisa status API
             checkPaymentStatus(orderId);
         }
 

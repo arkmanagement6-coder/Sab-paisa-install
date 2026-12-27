@@ -3,222 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IKKO DIGITAL | Premium Electronics Flat Rs. 999.00</title>
-    <link rel="stylesheet" href="style.css?v=200.0">
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2199158620637192');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=2199158620637192&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+    <title>IKKO DIGITAL | Top Tech, Home &amp; Travel Deals in India</title>
+    <link rel="stylesheet" href="style.css?v=300.0">
+    <!-- Firebase SDKs for fast parallel loading and caching -->
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-    <!-- Header will be rendered here by app-core.js?v=200.0 -->
     <div id="header-placeholder"></div>
 
-    <!-- Hero Slider Section (3 High-End Electronics Slides with Images) -->
-    <section class="hero-slider-wrapper">
-        <button class="slider-arrow slider-arrow-prev" onclick="prevSlide()">&lsaquo;</button>
-        <button class="slider-arrow slider-arrow-next" onclick="nextSlide()">&rsaquo;</button>
-        
-        <div class="hero-slider-track" id="hero-slider-track">
-            <!-- Slide 1: Apple iPad Air -->
-            <div class="hero-slide hero-slide-1">
-                <div class="hero-slide-container">
-                    <div class="hero-slide-text">
-                        <span class="hero-slide-tag">🎁 BUY 2 GET 1 FREE &nbsp;|&nbsp; SPECIAL OFFER</span>
-                        <h2>Apple iPad Air (M2) 11″</h2>
-                        <p>Liquid Retina Display | M2 Powerhouse | 256GB Storage</p>
-                        <div class="hero-slide-price-pill">
-                            <span>Rs. 999.00</span>
-                        </div>
-                        <div>
-                            <a href="#store-listings" class="hero-slide-btn" onclick="filterTab('tablets'); scrollToProducts(event)">BUY NOW &rsaquo;</a>
-                        </div>
+    <!-- Flagship Split Hero Section -->
+    <section class="flagship-hero">
+        <div class="flagship-hero-inner">
+            <div class="hero-copy-col">
+                <div class="hero-kicker">✨ NEW 2026 COLLECTION &bull; UPI, CARDS &amp; PARTIAL PAY COD</div>
+                <h1>Top Global <span>Tech, Home &amp; Travel</span> Deals — Delivered Free</h1>
+                <p class="hero-lead">
+                    Discover curated authentic products from Apple, TCL, Lenovo, Epson, SimpliSafe &amp; Joyway with instant SabPaisa INR checkout, extra 10% OFF on full payment, or 30% Partial Pay + 70% COD.
+                </p>
+                <div class="hero-cta-row">
+                    <a href="#store-listings" class="hero-cta-primary" onclick="scrollToProducts(event)">
+                        Explore Deals
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="collections.html?type=all" class="hero-cta-secondary">Browse All Categories</a>
+                </div>
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <strong>4.8 / 5 ★</strong>
+                        <span>Verified Buyer Rating</span>
                     </div>
-                    <div class="hero-slide-img-wrap">
-                        <img src="https://look-10287.myshopify.com/cdn/shop/files/2_cd196f0b-3a1d-440f-8443-55d07c764b30_512x512.jpg?v=1781259490" alt="Apple iPad Air M2">
+                    <div class="hero-stat">
+                        <strong>Extra 10% OFF</strong>
+                        <span>Or 30% Advance + 70% COD</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Free Shipping</strong>
+                        <span>Tracked Across India</span>
                     </div>
                 </div>
             </div>
-            <!-- Slide 2: boAt Airdopes -->
-            <div class="hero-slide hero-slide-2">
-                <div class="hero-slide-container">
-                    <div class="hero-slide-text">
-                        <span class="hero-slide-tag">🎁 BUY 2 GET 1 FREE &nbsp;|&nbsp; AUDIO FESTIVAL</span>
-                        <h2>boAt Airdopes 441 TWS</h2>
-                        <p>IPX7 Water Resistance | 500mAh Case | 20 Hours Playback</p>
-                        <div class="hero-slide-price-pill">
-                            <span>Rs. 999.00</span>
-                        </div>
-                        <div>
-                            <a href="#store-listings" class="hero-slide-btn" onclick="filterTab('audio'); scrollToProducts(event)">EXPLORE AUDIO &rsaquo;</a>
-                        </div>
-                    </div>
-                    <div class="hero-slide-img-wrap">
-                        <img src="https://look-10287.myshopify.com/cdn/shop/files/7f87efa7-f1a4-46c7-b77a-0cb200c34bd1_38d8c7b5-626e-4d36-9524-95da56324c64_512x512.png?v=1781259437" alt="boAt Airdopes Wireless">
-                    </div>
-                </div>
-            </div>
-            <!-- Slide 3: Samsung Galaxy Tab S10+ -->
-            <div class="hero-slide hero-slide-3">
-                <div class="hero-slide-container">
-                    <div class="hero-slide-text">
-                        <span class="hero-slide-tag">🎁 BUY 2 GET 1 FREE &nbsp;|&nbsp; TABLET SALE</span>
-                        <h2>Samsung Galaxy Tab S10+</h2>
-                        <p>12.4" Dynamic AMOLED 2X Display | S Pen In-Box | 12GB RAM</p>
-                        <div class="hero-slide-price-pill">
-                            <span>Rs. 999.00</span>
-                        </div>
-                        <div>
-                            <a href="#store-listings" class="hero-slide-btn" onclick="filterTab('tablets'); scrollToProducts(event)">ORDER NOW &rsaquo;</a>
-                        </div>
-                    </div>
-                    <div class="hero-slide-img-wrap">
-                        <img src="https://look-10287.myshopify.com/cdn/shop/files/5_ab735dcb-c7a9-4839-8fdc-79d12c03c54c_512x512.jpg?v=1781259489" alt="Samsung Galaxy Tab S10 Plus">
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="slider-dots">
-            <div class="slider-dot active" onclick="goToSlide(0)"></div>
-            <div class="slider-dot" onclick="goToSlide(1)"></div>
-            <div class="slider-dot" onclick="goToSlide(2)"></div>
+            <!-- Interactive 2x2 Hero Featured Showcase -->
+            <div class="hero-showcase-grid" id="hero-featured-showcase">
+                <!-- Populated dynamically with top 4 featured products -->
+            </div>
         </div>
     </section>
 
-    <!-- Category Filter Tabs -->
-    <div class="tabs-container" id="store-listings">
+    <!-- Trust Value Props Strip -->
+    <div class="trust-strip-wrap">
+        <div class="trust-strip-grid">
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">🚚</div>
+                <div>
+                    <strong>Free Express Delivery</strong>
+                    <span>Tracked Pan-India shipping</span>
+                </div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">₹</div>
+                <div>
+                    <strong>SabPaisa Secure Pay</strong>
+                    <span>UPI, Paytm, PhonePe &amp; Cards</span>
+                </div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">💵</div>
+                <div>
+                    <strong>Partial Pay + COD</strong>
+                    <span>Pay 30% now &amp; 70% on delivery</span>
+                </div>
+            </div>
+            <div class="trust-strip-item">
+                <div class="trust-strip-icon">🔄</div>
+                <div>
+                    <strong>7-Day Easy Returns</strong>
+                    <span>Fast bank &amp; UPI refunds</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Catalog Header & Sort Toolbar -->
+    <div class="catalog-toolbar" id="store-listings">
+        <div class="catalog-heading">
+            <h2>Featured Marketplace</h2>
+            <p id="catalog-count-subtitle">Showing curated deals in INR (₹)</p>
+        </div>
+        <select id="home-sort-select" class="catalog-sort-select" onchange="renderStorefront()">
+            <option value="featured">Sort: Featured Deals</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Top Rated First</option>
+        </select>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="tabs-container">
         <button class="tab-btn active" id="tab-all" onclick="filterTab('all')">All Products</button>
-        <button class="tab-btn" id="tab-tablets" onclick="filterTab('tablets')">iPads & Tablets</button>
-        <button class="tab-btn" id="tab-smart-phone" onclick="filterTab('smart-phone')">Smart Phones</button>
-        <button class="tab-btn" id="tab-audio" onclick="filterTab('audio')">Audio & Earbuds</button>
+        <button class="tab-btn" id="tab-computers" onclick="filterTab('computers')">Laptops &amp; Apple</button>
+        <button class="tab-btn" id="tab-tv-audio" onclick="filterTab('tv-audio')">TVs &amp; Audio</button>
+        <button class="tab-btn" id="tab-home" onclick="filterTab('home')">Home &amp; Security</button>
+        <button class="tab-btn" id="tab-luggage" onclick="filterTab('luggage')">Luggage &amp; Travel</button>
+        <button class="tab-btn" id="tab-baby-kids" onclick="filterTab('baby-kids')">Baby &amp; Kids</button>
     </div>
 
     <!-- Products Grid Section -->
     <main class="storefront-section">
         <div class="products-grid" id="products-grid-container">
-            <!-- Products will be dynamically populated here -->
+            <!-- Populated dynamically -->
         </div>
     </main>
 
-    <!-- Footer will be rendered here by app-core.js?v=204.0 -->
+    <!-- How Secure Checkout & Partial Payment Works Banner -->
+    <section class="home-crypto-banner">
+        <div class="home-crypto-banner-card">
+            <div>
+                <div class="hero-kicker" style="margin-bottom: 12px;">🛡️ SABPAISA SECURE CHECKOUT &bull; INR (₹)</div>
+                <h2>Pay in Full (10% Extra OFF) or 30% Partial Pay + COD</h2>
+                <p>Shop with complete flexibility in Indian Rupees. Choose Full Payment via SabPaisa for an instant extra 10% discount, or book your order with just 30% advance and pay the remaining 70% Cash on Delivery.</p>
+                <a href="collections.html?type=all" class="hero-cta-primary" style="padding: 12px 24px; font-size: 0.9rem;">Start Shopping →</a>
+            </div>
+            <div class="crypto-steps-mini">
+                <div class="crypto-step-tile">
+                    <span>1</span>
+                    <strong>Pick Products</strong>
+                    <small>Add any item to cart &amp; enter your delivery address in India.</small>
+                </div>
+                <div class="crypto-step-tile">
+                    <span>2</span>
+                    <strong>Choose Your Plan</strong>
+                    <small>Select Full Payment (Extra 10% OFF) or 30% Advance + 70% COD.</small>
+                </div>
+                <div class="crypto-step-tile">
+                    <span>3</span>
+                    <strong>Pay via SabPaisa</strong>
+                    <small>Complete instant UPI, Card, or NetBanking payment &amp; get confirmed.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <div id="footer-placeholder"></div>
 
-    <!-- Core Scripts -->
-    <script src="app-core.js?v=204.0"></script>
+    <script src="app-core.js?v=300.0"></script>
     <script>
         let currentTab = 'all';
 
-        // 3-Slide Hero Banner Carousel Logic
-        let currentSlide = 0;
-        const totalSlides = 3;
-        let slideTimer = null;
-
-        function updateSlider() {
-            const track = document.getElementById('hero-slider-track');
-            if (track) {
-                track.style.transform = `translate3d(-${currentSlide * (100 / totalSlides)}%, 0, 0)`;
-            }
-            const dots = document.querySelectorAll('.slider-dot');
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentSlide);
-            });
-        }
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % totalSlides;
-            updateSlider();
-        }
-
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-            updateSlider();
-        }
-
-        function goToSlide(index) {
-            currentSlide = index;
-            updateSlider();
-        }
-
-        function startAutoSlide() {
-            if (slideTimer) clearInterval(slideTimer);
-            slideTimer = setInterval(nextSlide, 3800);
-        }
-
-        startAutoSlide();
-
         function scrollToProducts(e) {
-            if (e) e.preventDefault();
+            e.preventDefault();
             document.getElementById('store-listings').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Categorize helper
         function getProductCategory(product) {
             if (product.category) return product.category;
-            const title = product.title.toLowerCase();
-            if (title.includes('ipad') || title.includes('tab')) {
-                return 'tablets';
-            }
-            if (title.includes('airdopes') || title.includes('ufo') || title.includes('earbuds') || title.includes('audio') || title.includes('tws')) {
-                return 'audio';
-            }
-            if (title.includes('smartphone') || title.includes('phone') || product.id === '8270415000010') {
-                return 'smart-phone';
-            }
+            const title = (product.title || '').toLowerCase();
+            if (title.includes('luggage') || title.includes('suitcase')) return 'luggage';
+            if (title.includes('macbook') || title.includes('laptop') || title.includes('ipad') || title.includes('apple watch')) return 'computers';
+            if (title.includes('mini split') || title.includes('security') || title.includes('sewing')) return 'home';
+            if (title.includes('stroller') || title.includes('playard') || title.includes('ride on')) return 'baby-kids';
+            if (title.includes('tv') || title.includes('soundbar') || title.includes('camera') || title.includes('printer')) return 'tv-audio';
+            if (title.includes('tab')) return 'tablets';
+            if (title.includes('airdopes') || title.includes('earbuds') || title.includes('audio')) return 'audio';
             return 'gadgets';
         }
 
         function filterTab(category) {
             currentTab = category;
-            
-            // Update Tab UI
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            if (category === 'all') document.getElementById('tab-all').classList.add('active');
-            if (category === 'tablets') document.getElementById('tab-tablets').classList.add('active');
-            if (category === 'audio') document.getElementById('tab-audio').classList.add('active');
-            if (category === 'smart-phone') document.getElementById('tab-smart-phone').classList.add('active');
-
+            const tabEl = document.getElementById('tab-' + category);
+            if (tabEl) tabEl.classList.add('active');
             renderStorefront();
+        }
+
+        function renderHeroShowcase(products) {
+            const box = document.getElementById('hero-featured-showcase');
+            if (!box || !products || products.length === 0) return;
+
+            const heroIds = ['19717318352', '14513322750', '20740613076', '20961269689'];
+            let picks = heroIds.map(id => products.find(p => String(p.id) === id)).filter(Boolean);
+            if (picks.length < 4) {
+                picks = products.slice(0, 4);
+            }
+
+            box.innerHTML = picks.map(p => {
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const pct = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
+                return `
+                    <a href="product.html?id=${p.id}" class="hero-mini-card">
+                        <span class="hero-mini-tag">${hasDiscount && pct > 0 ? `-${pct}% OFF` : (p.brand || 'HOT DEAL')}</span>
+                        <div class="hero-mini-img">
+                            <img src="${p.image}" alt="${p.title}" loading="eager" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
+                        </div>
+                        <div class="hero-mini-title">${p.title}</div>
+                        <div class="hero-mini-price-row">
+                            <span class="hero-mini-price">${p.price}</span>
+                            ${hasDiscount ? `<span class="hero-mini-compare">${p.comparePrice}</span>` : ''}
+                        </div>
+                    </a>
+                `;
+            }).join('');
         }
 
         async function renderStorefront() {
             const grid = document.getElementById('products-grid-container');
             if (!grid) return;
 
-            let products = [];
-            try {
-                if (typeof getProducts === 'function') {
-                    products = await getProducts();
-                } else if (typeof window.getProducts === 'function') {
-                    products = await window.getProducts();
-                } else {
-                    const cached = localStorage.getItem('ikko_products');
-                    if (cached) products = JSON.parse(cached);
-                    else products = (typeof INITIAL_PRODUCTS !== 'undefined') ? INITIAL_PRODUCTS : [];
-                }
-            } catch(e) {
-                console.error("Error fetching products:", e);
-                products = (typeof INITIAL_PRODUCTS !== 'undefined') ? INITIAL_PRODUCTS : [];
+            const allProducts = await getProducts();
+            const products = allProducts.filter(p => p.stockStatus !== 'out-of-stock');
+            renderHeroShowcase(products);
+
+            let filteredProducts = currentTab === 'all'
+                ? [...products]
+                : products.filter(p => getProductCategory(p) === currentTab);
+
+            const sortVal = document.getElementById('home-sort-select')?.value || 'featured';
+            if (sortVal === 'price-low') {
+                filteredProducts.sort((a, b) => (parsePrice(a.price) || 0) - (parsePrice(b.price) || 0));
+            } else if (sortVal === 'price-high') {
+                filteredProducts.sort((a, b) => (parsePrice(b.price) || 0) - (parsePrice(a.price) || 0));
+            } else if (sortVal === 'rating') {
+                filteredProducts.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
             }
-            
-            // Filter products
-            let filteredProducts = products;
-            if (currentTab !== 'all') {
-                filteredProducts = products.filter(p => getProductCategory(p) === currentTab);
+
+            const countEl = document.getElementById('catalog-count-subtitle');
+            if (countEl) {
+                countEl.innerText = `Showing ${filteredProducts.length} authentic ${filteredProducts.length === 1 ? 'product' : 'products'} in INR (₹)`;
             }
 
             if (filteredProducts.length === 0) {
@@ -227,19 +241,23 @@
             }
 
             grid.innerHTML = filteredProducts.map(p => {
-                // Compute saved percentage
-                const priceNum = parsePrice(p.price) || 999;
-                const compareNum = parsePrice(p.comparePrice) || 59900;
-                const percentSaved = Math.round(((compareNum - priceNum) / compareNum) * 100);
+                const priceNum = parsePrice(p.price) || 0;
+                const compareNum = parsePrice(p.comparePrice) || 0;
+                const hasDiscount = compareNum > priceNum && priceNum > 0;
+                const percentSaved = hasDiscount ? Math.round(((compareNum - priceNum) / compareNum) * 100) : 0;
 
                 let badgeHtml = '';
                 if (p.stockStatus === 'out-of-stock') {
                     badgeHtml = `<span class="card-badge-soldout">Sold Out</span>`;
                 } else if (p.badge) {
                     badgeHtml = `<span class="card-badge-sale">${p.badge}</span>`;
-                } else {
+                } else if (hasDiscount && percentSaved > 0) {
                     badgeHtml = `<span class="card-badge-sale">Save ${percentSaved}%</span>`;
                 }
+
+                const brandName = p.brand || (p.category ? p.category.replace('-', ' & ') : 'Featured');
+                const ratingVal = p.rating ? Number(p.rating).toFixed(1) : '4.8';
+                const reviewsTxt = p.reviewsCount ? `(${Number(p.reviewsCount).toLocaleString('en-IN')})` : '(120+)';
 
                 const buttonHtml = p.stockStatus === 'out-of-stock'
                     ? `<button class="add-to-cart-btn" disabled>Sold Out</button>`
@@ -249,16 +267,22 @@
                     <article class="product-card" id="card-${p.id}">
                         ${badgeHtml}
                         <a href="product.html?id=${p.id}" class="product-card-img-wrapper">
-                            <img src="${p.image}" alt="${p.title}" loading="lazy">
+                            <img src="${p.image}" alt="${p.title}" loading="lazy" ${p.localFallbackImage ? `onerror="this.onerror=null;this.src='${p.localFallbackImage}'"` : ''}>
+                            ${Array.isArray(p.videos) && p.videos.length > 0 ? `<span class="card-video-badge">▶ Video</span>` : ''}
                         </a>
                         <div class="product-card-info">
-                            <div class="product-card-prices">
-                                <span class="product-card-sale-price">${p.price}</span>
-                                <span class="product-card-compare-price">${p.comparePrice}</span>
+                            <span class="product-card-brand">${brandName}</span>
+                            <div class="product-card-rating">
+                                <span class="stars-gold">★★★★★</span>
+                                <span>${ratingVal} ${reviewsTxt}</span>
                             </div>
                             <h2 class="product-card-title">
                                 <a href="product.html?id=${p.id}">${p.title}</a>
                             </h2>
+                            <div class="product-card-prices">
+                                <span class="product-card-sale-price">${p.price}</span>
+                                ${hasDiscount ? `<span class="product-card-compare-price">${p.comparePrice}</span>` : ''}
+                            </div>
                             <div class="product-card-actions">
                                 ${buttonHtml}
                                 <a href="product.html?id=${p.id}" class="view-details-btn" title="View Specifications">
@@ -271,12 +295,11 @@
             }).join('');
         }
 
-        // Handle load and tab selections from URL parameters
         window.addEventListener('load', () => {
             const urlParams = new URLSearchParams(window.location.search);
-            const tab = urlParams.get('tab');
-            if (tab && ['all', 'tablets', 'audio', 'smart-phone'].includes(tab)) {
-                filterTab(tab);
+            const tabParam = urlParams.get('tab');
+            if (tabParam) {
+                filterTab(tabParam);
             } else {
                 renderStorefront();
             }

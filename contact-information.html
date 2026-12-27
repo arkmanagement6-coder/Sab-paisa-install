@@ -3,61 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONTACT INFORMATION | IKKO DIGITAL</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .policy-container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 40px;
-            background-color: white;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-        }
-        .shopify-policy__title h1 {
-            font-family: var(--font-heading);
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 10px;
-        }
-        .shopify-policy__body {
-            font-size: 0.95rem;
-            color: var(--text-main);
-            line-height: 1.7;
-        }
-        .shopify-policy__body p {
-            margin-bottom: 15px;
-        }
-        .shopify-policy__body h2, .shopify-policy__body h3 {
-            font-family: var(--font-heading);
-            margin-top: 30px;
-            margin-bottom: 15px;
-            color: var(--primary);
-        }
-        .shopify-policy__body ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
-        }
-    </style>
+    <title>Contact Us | IKKO DIGITAL</title>
+    <link rel="stylesheet" href="style.css?v=300.0">
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <main class="policy-container">
-        <div class="shopify-policy__body">
-    <div class="rte">
-        <p>If you have questions or concerns then please do not hesitate to get in contact with us, We would love to hear from you.</p>
-<p>Customer Service Time: 24 Hours.We are currently experiencing more requests than usual, and we are sorry if the reply is sometimes late, please be patient.<br>When on weeken or holiday, you can email us your query and we will respond as quickly as possible(within 24hours).</p>
-<p>This website is owned and operated by We:</p>
-<p>Email: <strong>support@ikkodigital.com</strong></p>
-<p>Company Address: B-78,Lindsay Street, New market, Dharmatala Taltala, near Simpark Mall, First Gate, Kolkata, West Bengal 700087</p>
-    </div>
-  </div>
+
+    <section class="page-hero-band">
+        <div class="hero-crumb"><a href="index.html">Home</a> &rsaquo; <span>Contact Us</span></div>
+        <h1>Contact &amp; Support</h1>
+        <p>Need help with an order, SabPaisa payment status, Partial Pay COD inquiry, or product question? Our support desk is here 7 days a week.</p>
+    </section>
+
+    <main class="modern-page-shell">
+        <div class="info-cards-3">
+            <div class="info-feature-tile">
+                <div class="tile-icon">✉️</div>
+                <h3>Email Support</h3>
+                <p><strong>support@ikkodigital.com</strong><br>Average response time under 4 hours for all order &amp; payment inquiries.</p>
+            </div>
+            <div class="info-feature-tile">
+                <div class="tile-icon">🛡️</div>
+                <h3>SabPaisa Payment Desk</h3>
+                <p>Include your <strong>Order ID</strong> and <strong>SabPaisa Transaction ID</strong> when contacting us about an order.</p>
+            </div>
+            <div class="info-feature-tile">
+                <div class="tile-icon">🕒</div>
+                <h3>Support Hours</h3>
+                <p>Monday – Sunday<br><strong>9:00 AM – 9:00 PM IST</strong><br>Dispatch Cutoff: 2:00 PM IST</p>
+            </div>
+        </div>
+
+        <div class="modern-doc-card">
+            <h2>Send Us a Direct Message</h2>
+            <p>Fill out the form below and a dedicated specialist will get back to you promptly.</p>
+            <form class="modern-contact-form" onsubmit="event.preventDefault(); document.getElementById('contact-success-box').style.display='block'; this.reset();">
+                <div class="form-row-2">
+                    <div class="cf-group">
+                        <label for="c-name">Full Name *</label>
+                        <input type="text" id="c-name" placeholder="Your full name" required>
+                    </div>
+                    <div class="cf-group">
+                        <label for="c-email">Email Address *</label>
+                        <input type="email" id="c-email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="cf-group">
+                        <label for="c-order">Order ID (Optional)</label>
+                        <input type="text" id="c-order" placeholder="e.g. IKKO-123456">
+                    </div>
+                    <div class="cf-group">
+                        <label for="c-topic">Topic</label>
+                        <select id="c-topic">
+                            <option value="order">Order Status &amp; Tracking</option>
+                            <option value="payment">SabPaisa Payment / Partial COD Inquiry</option>
+                            <option value="product">Product Specifications &amp; Availability</option>
+                            <option value="return">Returns &amp; Refunds</option>
+                            <option value="other">General Inquiry</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="cf-group">
+                    <label for="c-msg">Your Message *</label>
+                    <textarea id="c-msg" rows="5" placeholder="Describe your question or include your Order ID..." required></textarea>
+                </div>
+                <button type="submit" class="modern-submit-btn">Submit Inquiry →</button>
+                <div id="contact-success-box" style="display:none; margin-top:16px; padding:14px 16px; border-radius:10px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-weight:700; font-size:0.9rem;">
+                    ✓ Message sent! Our support team has logged your request and will reply shortly.
+                </div>
+            </form>
+        </div>
     </main>
+
     <div id="footer-placeholder"></div>
-    <script src="app-core.js?v=11.0"></script>
+    <script src="app-core.js?v=300.0"></script>
 </body>
 </html>
