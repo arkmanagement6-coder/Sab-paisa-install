@@ -248,8 +248,8 @@ module.exports = async (req, res) => {
 
 function sendMetaCapiAddPaymentInfo(orderData) {
     try {
-        const PIXEL_ID = '2199158620637192';
-        const ACCESS_TOKEN = 'EAAYZB5eGCk0sBTZACDJMerZAgigLNmZAZCRHXeozbLlgN7POHNM5m7EFakZBOOD4ZAa43Q06b0xZC7FjBaDXBOWmDlPsvZB6jQXsmJsZCu2ARdO4Cma2xFS8PZAmSSPYzbhO15cdhZCmX4vYKKZAFZAk1oeSxQZCRPj2zOoEanUbJcYN21aPeU5XwhYboNIRmL1EU1SnwZDZD';
+        const PIXEL_ID = '2470256633804398';
+        const ACCESS_TOKEN = 'EAARVJgNgY5QBTWqiDFfvrb2Kldky46Jh7ESJeXLgSZCyN38AW00C4wXpbVZCKaZC30ADvtefLYxwNeS2Mrp3Xz8cBIaMsAi05arZC3ZCN8W6hxZAtCo7F1QqeZAJMEKx6JmBKFr3tAXYoaqZBXeC132M9TTdrWim06qK0QWkzBHt6y3xWRPdnIKoYP4EkLtJ6AZDZD';
         
         const sha256 = (str) => str ? crypto.createHash('sha256').update(String(str).trim().toLowerCase()).digest('hex') : undefined;
         const sha256Phone = (phone) => {

@@ -2,7 +2,7 @@
 
 // Meta Pixel Initialization & Tracking Logic
 (function() {
-    const pixelId = '2199158620637192';
+    const pixelId = '2470256633804398';
 
     // Initialize standard Meta Pixel tracking snippet (skip if already initialized in page <head>)
     if (!window._ikkoPixelInitialized) {
