@@ -35,10 +35,10 @@
     <section class="flagship-hero">
         <div class="flagship-hero-inner">
             <div class="hero-copy-col">
-                <div class="hero-kicker">✨ NEW 2026 COLLECTION &bull; UPI, CARDS &amp; PARTIAL PAY COD</div>
+                <div class="hero-kicker">✨ NEW 2026 COLLECTION &bull; 🎁 BUY 2 GET 1 FREE OFFER</div>
                 <h1>Top Global <span>Tech, Home &amp; Travel</span> Deals — Delivered Free</h1>
                 <p class="hero-lead">
-                    Discover curated authentic products from Apple, TCL, Lenovo, Epson, SimpliSafe &amp; Joyway with instant INR checkout, extra 10% OFF on full payment, or 30% Partial Pay + 70% COD.
+                    Discover curated authentic products from Apple, TCL, Lenovo, Epson, SimpliSafe &amp; Joyway with instant INR checkout and BUY 2 GET 1 FREE offer on all orders.
                 </p>
                 <div class="hero-cta-row">
                     <a href="#store-listings" class="hero-cta-primary" onclick="scrollToProducts(event)">
@@ -53,8 +53,8 @@
                         <span>Verified Buyer Rating</span>
                     </div>
                     <div class="hero-stat">
-                        <strong>Extra 10% OFF</strong>
-                        <span>Or 30% Advance + 70% COD</span>
+                        <strong>BUY 2 GET 1</strong>
+                        <span>Free Item Automatically</span>
                     </div>
                     <div class="hero-stat">
                         <strong>Free Shipping</strong>
@@ -88,10 +88,10 @@
                 </div>
             </div>
             <div class="trust-strip-item">
-                <div class="trust-strip-icon">💵</div>
+                <div class="trust-strip-icon">🎁</div>
                 <div>
-                    <strong>Partial Pay + COD</strong>
-                    <span>Pay 30% now &amp; 70% on delivery</span>
+                    <strong>BUY 2 GET 1 FREE</strong>
+                    <span>Auto-applied in your cart</span>
                 </div>
             </div>
             <div class="trust-strip-item">
@@ -139,21 +139,21 @@
     <section class="home-crypto-banner">
         <div class="home-crypto-banner-card">
             <div>
-                <div class="hero-kicker" style="margin-bottom: 12px;">💳 FLEXIBLE INR (₹) CHECKOUT</div>
-                <h2>Pay in Full (10% Extra OFF) or 30% Partial Pay + COD</h2>
-                <p>Shop with complete flexibility in Indian Rupees. Choose Full Payment online for an instant extra 10% discount, or book your order with just 30% advance and pay the remaining 70% Cash on Delivery.</p>
+                <div class="hero-kicker" style="margin-bottom: 12px;">🎁 SPECIAL STORE OFFER &bull; BUY 2 GET 1 FREE</div>
+                <h2>Add Any 3 Items &amp; Get 1 Item Absolutely FREE</h2>
+                <p>Shop in Indian Rupees with instant UPI, Paytm, PhonePe, Google Pay, Cards &amp; NetBanking. Simply add 3 items to your cart and the lowest-priced item is automatically FREE at checkout.</p>
                 <a href="collections.html?type=all" class="hero-cta-primary" style="padding: 12px 24px; font-size: 0.9rem;">Start Shopping →</a>
             </div>
             <div class="crypto-steps-mini">
                 <div class="crypto-step-tile">
                     <span>1</span>
                     <strong>Pick Products</strong>
-                    <small>Add any item to cart &amp; enter your delivery address in India.</small>
+                    <small>Add any 3 items to your cart &amp; unlock BUY 2 GET 1 FREE.</small>
                 </div>
                 <div class="crypto-step-tile">
                     <span>2</span>
-                    <strong>Choose Your Plan</strong>
-                    <small>Select Full Payment (Extra 10% OFF) or 30% Advance + 70% COD.</small>
+                    <strong>Auto Discount</strong>
+                    <small>Your free item discount is applied automatically in cart &amp; checkout.</small>
                 </div>
                 <div class="crypto-step-tile">
                     <span>3</span>
@@ -232,8 +232,8 @@
             if (!grid) return;
 
             const allProducts = await getProducts();
-            const products = allProducts.filter(p => p.stockStatus !== 'out-of-stock');
-            renderHeroShowcase(products);
+            const products = allProducts;
+            renderHeroShowcase(products.filter(p => p.stockStatus !== 'out-of-stock'));
 
             let filteredProducts = currentTab === 'all'
                 ? [...products]
@@ -266,7 +266,7 @@
 
                 let badgeHtml = '';
                 if (p.stockStatus === 'out-of-stock') {
-                    badgeHtml = `<span class="card-badge-soldout">Sold Out</span>`;
+                    badgeHtml = `<span class="card-badge-soldout">Out of Stock</span>`;
                 } else if (p.badge) {
                     badgeHtml = `<span class="card-badge-sale">${p.badge}</span>`;
                 } else if (hasDiscount && percentSaved > 0) {
@@ -278,7 +278,7 @@
                 const reviewsTxt = p.reviewsCount ? `(${Number(p.reviewsCount).toLocaleString('en-IN')})` : '(120+)';
 
                 const buttonHtml = p.stockStatus === 'out-of-stock'
-                    ? `<button class="add-to-cart-btn" disabled>Sold Out</button>`
+                    ? `<button class="add-to-cart-btn" disabled style="opacity:0.65; cursor:not-allowed; background:#94a3b8;">Out of Stock</button>`
                     : `<button class="add-to-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>`;
 
                 return `

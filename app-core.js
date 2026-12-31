@@ -76,9 +76,7 @@ window.trackPurchaseEvent = function(order) {
     window.pixelStatus.orderId = order.id;
     window.pixelStatus.fbqExists = (typeof fbq === 'function');
 
-    const rawAmount = (order.paymentPlan === 'partial' && order.payableNow)
-        ? order.payableNow
-        : (order.payableNow || order.total || 999);
+    const rawAmount = order.payableNow || order.total || 999;
     let totalVal = 999;
     const cleaned = String(rawAmount).replace(/[^\d.]/g, '');
     const parsed = parseFloat(cleaned);
@@ -160,7 +158,7 @@ const INITIAL_PRODUCTS = [
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_11.webp",
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_22.webp"
     ],
-    "price": "₹3,999.00",
+    "price": "₹499.00",
     "category": "smart-phone",
     "url": "/products/mindone-pro-card-sized-ai-smartphone-copy",
     "images": [
@@ -196,7 +194,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "rating": 4.2,
     "reviewsCount": 52,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/Sony-PlaysStation-5-Slim-Digital-Console-with-GTA6-Accessories-Kit_5ffa1ab0-c3ef-4716-b5d8-61184de2856c.67e038f4d776e8ed92a8769f0451e3fe.jpeg",
     "localFallbackImage": "Image/walmart/21464267998/main.jpeg",
     "images": [
@@ -229,12 +227,12 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-macbook-neo-13-inch-apple-a18-pro-chip-with-6-core-cpu-and-5-core-gpu-8gb-256gb",
     "url": "/products/apple-macbook-neo-13-inch-apple-a18-pro-chip-with-6-core-cpu-and-5-core-gpu-8gb-256gb",
     "category": "computers",
-    "price": "₹9,299.00",
+    "price": "₹399.00",
     "comparePrice": "₹59,499.00",
     "badge": "",
     "rating": 4.5,
     "reviewsCount": 4778,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/13-inch-MacBook-Neo-Apple-A18-Pro-chip-with-6-core-CPU-and-5-core-GPU-8GB-256GB-SSD-Indigo_e9401695-df72-40f2-a8e1-52e55781e343.4f6d32560efe780059074aa6dbcdab39.jpeg",
     "localFallbackImage": "Image/walmart/19717318352/main.jpeg",
     "images": [
@@ -360,7 +358,7 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-ipad-mini-a20-pro-wi-fi-128gb-with-standard-glass-starlight",
     "url": "/products/apple-ipad-mini-a20-pro-wi-fi-128gb-with-standard-glass-starlight",
     "category": "computers",
-    "price": "₹7,599.00",
+    "price": "₹399.00",
     "comparePrice": "₹58,299.00",
     "badge": "",
     "rating": 4.4,
@@ -458,7 +456,7 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-watch-series-12-gps-42mm-black-aluminum-case-with-black-sport-band-s-m",
     "url": "/products/apple-watch-series-12-gps-42mm-black-aluminum-case-with-black-sport-band-s-m",
     "category": "computers",
-    "price": "₹4,999.00",
+    "price": "₹499.00",
     "comparePrice": "₹33,999.00",
     "badge": "",
     "rating": 4.3,
@@ -584,7 +582,7 @@ const INITIAL_PRODUCTS = [
     "handle": "lenovo-v14-g5-14-fhd-laptop-intel-core-7-240h-16gb-ram-512gb-ssd-windows-11-home",
     "url": "/products/lenovo-v14-g5-14-fhd-laptop-intel-core-7-240h-16gb-ram-512gb-ssd-windows-11-home",
     "category": "computers",
-    "price": "₹5,899.00",
+    "price": "₹1,999.00",
     "comparePrice": "₹80,749.00",
     "badge": "",
     "rating": 5,
@@ -764,7 +762,7 @@ const INITIAL_PRODUCTS = [
     "handle": "tcl-65-q-series-qled-4k-uhd-hdr-smart-google-tv-with-gemini-new-dolby-vision-dolby-at",
     "url": "/products/tcl-65-q-series-qled-4k-uhd-hdr-smart-google-tv-with-gemini-new-dolby-vision-dolby-at",
     "category": "tv-audio",
-    "price": "₹8,399.00",
+    "price": "₹2,999.00",
     "comparePrice": "₹31,299.00",
     "badge": "",
     "rating": 4.4,
@@ -910,7 +908,7 @@ const INITIAL_PRODUCTS = [
     "handle": "vizio-50-class-quantum-4k-qled-hdr-smart-tv-vqd50r-10",
     "url": "/products/vizio-50-class-quantum-4k-qled-hdr-smart-tv-vqd50r-10",
     "category": "tv-audio",
-    "price": "₹4,199.00",
+    "price": "₹1,999.00",
     "comparePrice": "₹25,399.00",
     "badge": "",
     "rating": 4.3,
@@ -1062,7 +1060,7 @@ const INITIAL_PRODUCTS = [
     "handle": "gcz-soundbar-120w-sound-bar-for-tv-2-1-ch-soundbar-with-subwoofer-hdmi-bluetooth-5-3-",
     "url": "/products/gcz-soundbar-120w-sound-bar-for-tv-2-1-ch-soundbar-with-subwoofer-hdmi-bluetooth-5-3-",
     "category": "tv-audio",
-    "price": "₹1,599.00",
+    "price": "₹499.00",
     "comparePrice": "₹11,899.00",
     "badge": "",
     "rating": 4,
@@ -1197,7 +1195,7 @@ const INITIAL_PRODUCTS = [
     "handle": "vivitar-wifi-4k-hd-digital-video-camera-with-built-in-night-vision-and-3-touch-rotati",
     "url": "/products/vivitar-wifi-4k-hd-digital-video-camera-with-built-in-night-vision-and-3-touch-rotati",
     "category": "tv-audio",
-    "price": "₹3,299.00",
+    "price": "₹499.00",
     "comparePrice": "₹9,199.00",
     "badge": "",
     "rating": 3.9,
@@ -1336,7 +1334,7 @@ const INITIAL_PRODUCTS = [
     "handle": "epson-ecotank-et-2903-wireless-all-in-one-color-supertank-printer-with-up-to-3-years-",
     "url": "/products/epson-ecotank-et-2903-wireless-all-in-one-color-supertank-printer-with-up-to-3-years-",
     "category": "tv-audio",
-    "price": "₹4,999.00",
+    "price": "₹599.00",
     "comparePrice": "₹16,999.00",
     "badge": "",
     "rating": 4.4,
@@ -1518,7 +1516,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "rating": 4.3,
     "reviewsCount": 3,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/Lcxmtv-12-000-BTU-Mini-Split-AC-Heat-Pump-System-115V-Smart-Inverter-Air-Conditioner-for-Room-up-to-750-Sq-Ft-Wi-Fi-Enabled-Works-with-Alexa_90e71320-e544-49dd-b155-95754467f6d8.cd887e6873e57424a6967dee659d37da.jpeg",
     "localFallbackImage": "Image/walmart/20545066244/main.jpeg",
     "images": [
@@ -1668,7 +1666,7 @@ const INITIAL_PRODUCTS = [
     "handle": "simplisafe-7-piece-home-security-system-optional-24-7-professional-monitoring-no-cont",
     "url": "/products/simplisafe-7-piece-home-security-system-optional-24-7-professional-monitoring-no-cont",
     "category": "home",
-    "price": "₹3,299.00",
+    "price": "₹899.00",
     "comparePrice": "₹16,999.00",
     "badge": "",
     "rating": 4.4,
@@ -1779,7 +1777,7 @@ const INITIAL_PRODUCTS = [
     "handle": "brother-se725-sewing-and-embroidery-machine-with-artspira-app-50-free-designs",
     "url": "/products/brother-se725-sewing-and-embroidery-machine-with-artspira-app-50-free-designs",
     "category": "home",
-    "price": "₹4,999.00",
+    "price": "₹699.00",
     "comparePrice": "₹46,499.00",
     "badge": "",
     "rating": 4.3,
@@ -1856,7 +1854,7 @@ const INITIAL_PRODUCTS = [
     "handle": "joyway-7-piece-luggage-set-pc-hardside-lightweight-suitcase-with-tsa-lock-spinner-whe",
     "url": "/products/joyway-7-piece-luggage-set-pc-hardside-lightweight-suitcase-with-tsa-lock-spinner-whe",
     "category": "luggage",
-    "price": "₹4,999.00",
+    "price": "₹999.00",
     "comparePrice": "₹24,649.00",
     "badge": "",
     "rating": 4.2,
@@ -1988,7 +1986,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "rating": 4.4,
     "reviewsCount": 471,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/Monbebe-Everyday-Outings-Wagon-Stroller-Cobblestone-Grey-Toddler-Unisex_72df5aa7-1eb9-4e64-927d-af4e5bcd1702.ee10a1e238936989e859354df7efe557.jpeg",
     "images": [
       "https://i5.walmartimages.com/seo/Monbebe-Everyday-Outings-Wagon-Stroller-Cobblestone-Grey-Toddler-Unisex_72df5aa7-1eb9-4e64-927d-af4e5bcd1702.ee10a1e238936989e859354df7efe557.jpeg",
@@ -2092,7 +2090,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "rating": 4.6,
     "reviewsCount": 4621,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/Baby-Trend-Lil-Snooze-Deluxe-II-Nursery-Center-Playard-with-Napper-Changer-Full-Size-Bassinet-and-Travel-Bag-Forest-Party-Grey_afc111e3-1de1-4116-9de9-e779589d62a0.0904f0adb7de0684aa68a61f47b48ef9.jpeg",
     "localFallbackImage": "Image/walmart/955360076/main.jpeg",
     "images": [
@@ -2215,7 +2213,7 @@ const INITIAL_PRODUCTS = [
     "handle": "xuanlur-12v-ride-on-truck-car-for-kids-12v-kids-electric-car-w-remote-control-4-wheel",
     "url": "/products/xuanlur-12v-ride-on-truck-car-for-kids-12v-kids-electric-car-w-remote-control-4-wheel",
     "category": "baby-kids",
-    "price": "₹3,299.00",
+    "price": "₹999.00",
     "comparePrice": "₹15,299.00",
     "badge": "",
     "rating": 4.3,
@@ -2296,7 +2294,7 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
-const CURRENT_PRODUCTS_VERSION = 'v305_inr_18';
+const CURRENT_PRODUCTS_VERSION = 'v324_inr_18';
 
 function dbInit() {
     const cachedVersion = localStorage.getItem('ikko_products_version');
@@ -2694,6 +2692,10 @@ function getCart() {
     const normalized = cart.map(item => {
         if (!item) return null;
         const catalogItem = byId.get(String(item.id));
+        if (catalogItem && catalogItem.stockStatus === 'out-of-stock') {
+            changed = true;
+            return null;
+        }
         if (catalogItem && (String(item.price || '').includes('$') || item.price !== catalogItem.price)) {
             changed = true;
             return {
@@ -2727,7 +2729,7 @@ async function addToCart(productId, qty = 1) {
     if (!product) {
         product = INITIAL_PRODUCTS.find(p => String(p.id) === String(productId));
     }
-    if (!product) return;
+    if (!product || product.stockStatus === 'out-of-stock') return;
 
     const existingItem = cart.find(item => String(item.id) === String(productId));
     if (existingItem) {
@@ -2784,11 +2786,53 @@ function clearCart() {
     saveCart([]);
 }
 
+function getCartPricingBreakdown(cartOverride) {
+    const cart = Array.isArray(cartOverride) ? cartOverride : getCart();
+    const unitPrices = [];
+    let rawSubtotal = 0;
+    let compareSubtotal = 0;
+    let totalQty = 0;
+
+    cart.forEach(item => {
+        const qty = Math.max(0, parseInt(item.qty) || 0);
+        const unitPrice = parsePrice(item.price);
+        const unitCompare = parsePrice(item.comparePrice || item.price);
+        rawSubtotal += unitPrice * qty;
+        compareSubtotal += unitCompare * qty;
+        totalQty += qty;
+        for (let i = 0; i < qty; i++) {
+            if (unitPrice > 0) unitPrices.push(unitPrice);
+        }
+    });
+
+    unitPrices.sort((a, b) => a - b);
+    const freeCount = Math.floor(totalQty / 3);
+    let buy2Get1Discount = 0;
+    for (let i = 0; i < freeCount && i < unitPrices.length; i++) {
+        buy2Get1Discount += unitPrices[i];
+    }
+
+    rawSubtotal = Number(rawSubtotal.toFixed(2));
+    compareSubtotal = Number(compareSubtotal.toFixed(2));
+    buy2Get1Discount = Number(buy2Get1Discount.toFixed(2));
+    const finalTotal = Number(Math.max(0, rawSubtotal - buy2Get1Discount).toFixed(2));
+    const catalogSavings = Number(Math.max(0, compareSubtotal - rawSubtotal).toFixed(2));
+    const neededForOffer = totalQty < 3 ? (3 - totalQty) : (3 - (totalQty % 3)) % 3;
+
+    return {
+        rawSubtotal,
+        compareSubtotal,
+        catalogSavings,
+        totalQty,
+        freeCount,
+        buy2Get1Discount,
+        finalTotal,
+        neededForOffer
+    };
+}
+
 function getCartTotal() {
-    const cart = getCart();
-    return cart.reduce((total, item) => {
-        return total + (parsePrice(item.price) * item.qty);
-    }, 0);
+    return getCartPricingBreakdown().finalTotal;
 }
 
 function getCartCount() {
@@ -2854,9 +2898,9 @@ function renderHeader() {
             <div class="announcement-bar__text">
                 <span>⚡ Free Express Shipping Across India</span>
                 <span class="ann-sep">•</span>
-                <span>💳 UPI, Cards &amp; NetBanking Accepted</span>
+                <span>🎁 BUY 2 GET 1 FREE Offer Live</span>
                 <span class="ann-sep hide-sm">•</span>
-                <span class="hide-sm">💵 Partial Pay (30% Advance + 70% COD) Available</span>
+                <span class="hide-sm">💳 UPI, Cards &amp; NetBanking Accepted</span>
             </div>
         </div>
         <header class="main-header modern-header">
@@ -2958,11 +3002,11 @@ function renderFooter() {
                         <span class="logo-mark small">I</span>
                         <h3>IKKO DIGITAL</h3>
                     </div>
-                    <p>Your trusted online marketplace in India for top-rated tech, smart TVs, home appliances, travel luggage, and family essentials — with free express shipping, instant UPI/Card checkout, and Partial Pay + COD.</p>
+                    <p>Your trusted online marketplace in India for top-rated tech, smart TVs, home appliances, travel luggage, and family essentials — with free express shipping, instant UPI/Card checkout, and BUY 2 GET 1 FREE offers.</p>
                     <div class="footer-crypto-pills">
                         <span>UPI / Paytm / PhonePe</span>
                         <span>Cards &amp; NetBanking</span>
-                        <span>30% Partial + COD</span>
+                        <span>🎁 BUY 2 GET 1 FREE</span>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -2989,7 +3033,7 @@ function renderFooter() {
                 </div>
                 <div class="footer-col footer-newsletter">
                     <h3>Exclusive Drops &amp; Deals</h3>
-                    <p>Join 15,000+ shoppers across India for weekly flash deals, restock alerts, and extra 10% prepaid discounts.</p>
+                    <p>Join 15,000+ shoppers across India for weekly flash deals, restock alerts, and BUY 2 GET 1 FREE offers.</p>
                     <form onsubmit="event.preventDefault(); alert('Thank you for subscribing to IKKO DIGITAL!'); this.reset();" class="newsletter-form">
                         <input type="email" placeholder="Enter your email address" required>
                         <button type="submit">Subscribe</button>
@@ -3022,8 +3066,18 @@ function renderCartDrawer() {
     }
 
     const cart = getCart();
-    const total = getCartTotal();
+    const pricing = getCartPricingBreakdown(cart);
     const count = getCartCount();
+
+    const offerBannerHtml = pricing.freeCount > 0
+        ? `<div style="margin: 0 0 12px 0; padding: 10px 12px; border-radius: 10px; background: #ecfdf5; border: 1.5px dashed #10b981; color: #065f46; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span>🎉 <b>BUY 2 GET 1 FREE</b> Applied! (${pricing.freeCount} ${pricing.freeCount === 1 ? 'Item' : 'Items'} FREE)</span>
+                <span style="white-space: nowrap; color: #059669; font-weight: 800;">-${formatPrice(pricing.buy2Get1Discount)}</span>
+           </div>`
+        : `<div style="margin: 0 0 12px 0; padding: 10px 12px; border-radius: 10px; background: #fff7ed; border: 1.5px dashed #f59e0b; color: #92400e; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <span>🎁 Add <b>${3 - pricing.totalQty} more ${3 - pricing.totalQty === 1 ? 'item' : 'items'}</b> for <b>BUY 2 GET 1 FREE</b></span>
+                <span>🔥</span>
+           </div>`;
 
     drawer.innerHTML = `
         <div class="cart-drawer-overlay" onclick="closeCartDrawer()"></div>
@@ -3041,6 +3095,7 @@ function renderCartDrawer() {
                         <button class="continue-shopping-btn" onclick="closeCartDrawer()">Start Shopping</button>
                     </div>
                 ` : `
+                    ${offerBannerHtml}
                     <div class="cart-items-list">
                         ${cart.map(item => `
                             <div class="cart-item">
@@ -3070,11 +3125,21 @@ function renderCartDrawer() {
 
             ${cart.length > 0 ? `
                 <div class="cart-drawer-footer">
+                    ${pricing.freeCount > 0 ? `
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">
+                            <span>Item Total:</span>
+                            <span>${formatPrice(pricing.rawSubtotal)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #059669; font-weight: 700; margin-bottom: 8px;">
+                            <span>🏷️ BUY 2 GET 1 FREE (${pricing.freeCount} Free):</span>
+                            <span>-${formatPrice(pricing.buy2Get1Discount)}</span>
+                        </div>
+                    ` : ''}
                     <div class="cart-subtotal">
-                        <span>Subtotal:</span>
-                        <span class="subtotal-amount">${formatPrice(total)}</span>
+                        <span>Total:</span>
+                        <span class="subtotal-amount">${formatPrice(pricing.finalTotal)}</span>
                     </div>
-                    <p class="shipping-info-text">🚚 Free Express Delivery • Extra 10% OFF or 30% Partial Pay at Checkout</p>
+                    <p class="shipping-info-text">🚚 Free Express Delivery • 🎁 BUY 2 GET 1 FREE</p>
                     <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
                 </div>
             ` : ''}
@@ -3129,6 +3194,7 @@ window.removeFromCart = removeFromCart;
 window.updateCartQty = updateCartQty;
 window.clearCart = clearCart;
 window.getCartTotal = getCartTotal;
+window.getCartPricingBreakdown = getCartPricingBreakdown;
 window.getCartCount = getCartCount;
 window.saveOrder = saveOrder;
 window.getOrders = getOrders;

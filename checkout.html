@@ -986,6 +986,11 @@
                         <span id="summary-item-count-badge" style="font-size: 0.78rem; font-weight: 700; color: #475569; background: #f1f5f9; padding: 3px 9px; border-radius: 999px;">0 items</span>
                     </div>
 
+                    <div id="checkout-b2g1-banner" style="margin-bottom: 14px; padding: 10px 12px; border-radius: 10px; background: #fff7ed; border: 1.5px dashed #f59e0b; color: #92400e; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                        <span>🎁 Add 2 more items for <b>BUY 2 GET 1 FREE</b></span>
+                        <span>🔥</span>
+                    </div>
+
                     <div class="summary-items-stack" id="checkout-items-summary">
                         <!-- Populated dynamically -->
                     </div>
@@ -999,23 +1004,19 @@
                             <span>Catalog Discount</span>
                             <span id="price-savings-val">-₹0.00</span>
                         </div>
-                        <div class="pb-row savings" id="price-fullpay-discount-row" style="display: none;">
-                            <span>Extra 10% Full-Pay OFF</span>
-                            <span id="price-fullpay-discount-val">-₹0.00</span>
+                        <div class="pb-row savings" id="price-b2g1-discount-row" style="display: none;">
+                            <span id="price-b2g1-label">🏷️ BUY 2 GET 1 FREE</span>
+                            <span id="price-b2g1-discount-val">-₹0.00</span>
                         </div>
                         <div class="pb-row">
                             <span>Pan-India Shipping</span>
                             <span style="color: #059669; font-weight: 800;">FREE</span>
                         </div>
                         <div class="pb-row total">
-                            <span id="price-final-label">Pay Now</span>
+                            <span id="price-final-label">Total Payable</span>
                             <span id="price-final-total">₹0.00</span>
                         </div>
-                        <div class="pb-inr-sub" id="price-inr-note">Includes Extra 10% OFF</div>
-                        <div class="pb-row cod-due" id="price-cod-remaining-row" style="display: none;">
-                            <span>💵 Due on Delivery (70% COD)</span>
-                            <span id="price-cod-remaining-val">₹0.00</span>
-                        </div>
+                        <div class="pb-inr-sub" id="price-inr-note">Full Payment • Free Pan-India Delivery</div>
                     </div>
 
                     <div class="chk-trust-grid">
@@ -1040,59 +1041,8 @@
 
     <script src="app-core.js?v=300.0"></script>
     <script>
-        let selectedPaymentPlan = (() => {
-            try {
-                const saved = localStorage.getItem('ikko_selected_plan') || sessionStorage.getItem('ikko_preferred_plan');
-                return (saved === 'partial' || saved === 'full') ? saved : 'full';
-            } catch (e) { return 'full'; }
-        })();
         let currentWizardStep = 1;
         let initiateCheckoutTracked = false;
-
-        function computePaymentPlanAmounts(subtotal) {
-            const base = Math.max(0, Number(subtotal) || 0);
-            const fullDiscount = base <= 1 ? 0 : Number((base * 0.10).toFixed(2));
-            const fullPayNow = Number((base - fullDiscount).toFixed(2));
-            const rawPartial = Number((base * 0.30).toFixed(2));
-            const partialPayNow = base > 0 ? Math.min(base, Math.max(1, rawPartial)) : 0;
-            const partialCod = Number(Math.max(0, base - partialPayNow).toFixed(2));
-
-            if (selectedPaymentPlan === 'partial') {
-                return {
-                    plan: 'partial',
-                    subtotal: base,
-                    fullPayDiscount: 0,
-                    payableNow: partialPayNow,
-                    codRemaining: partialCod,
-                    finalOrderTotal: base,
-                    fullDiscountPreview: fullDiscount,
-                    fullPayNowPreview: fullPayNow,
-                    partialPayNowPreview: partialPayNow,
-                    partialCodPreview: partialCod
-                };
-            }
-            return {
-                plan: 'full',
-                subtotal: base,
-                fullPayDiscount: fullDiscount,
-                payableNow: fullPayNow,
-                codRemaining: 0,
-                finalOrderTotal: fullPayNow,
-                fullDiscountPreview: fullDiscount,
-                fullPayNowPreview: fullPayNow,
-                partialPayNowPreview: partialPayNow,
-                partialCodPreview: partialCod
-            };
-        }
-
-        function selectPaymentPlan(plan) {
-            selectedPaymentPlan = plan === 'partial' ? 'partial' : 'full';
-            const fullCard = document.getElementById('plan-card-full');
-            const partialCard = document.getElementById('plan-card-partial');
-            if (fullCard) fullCard.classList.toggle('active', selectedPaymentPlan === 'full');
-            if (partialCard) partialCard.classList.toggle('active', selectedPaymentPlan === 'partial');
-            renderCheckoutSummary();
-        }
 
         function updateCheckoutItemQty(idx, delta) {
             const cart = getCart();
@@ -1228,68 +1178,57 @@
                 </div>
             `).join('');
 
-            const originalTotal = getOriginalTotal();
-            const cartSubtotal = getCartTotal();
-            const savings = Math.max(0, originalTotal - cartSubtotal);
-            const planCalc = computePaymentPlanAmounts(cartSubtotal);
+            const pricing = getCartPricingBreakdown(cart);
 
-            // Populate Plan Cards preview numbers in INR
-            const elFullNow = document.getElementById('plan-full-pay-now');
-            const elFullSav = document.getElementById('plan-full-savings');
-            const elPartNow = document.getElementById('plan-partial-pay-now');
-            const elPartCod = document.getElementById('plan-partial-cod');
-            const elPartTot = document.getElementById('plan-partial-total');
-            if (elFullNow) elFullNow.innerText = formatPrice(planCalc.fullPayNowPreview);
-            if (elFullSav) elFullSav.innerText = '-' + formatPrice(planCalc.fullDiscountPreview);
-            if (elPartNow) elPartNow.innerText = formatPrice(planCalc.partialPayNowPreview);
-            if (elPartCod) elPartCod.innerText = formatPrice(planCalc.partialCodPreview);
-            if (elPartTot) elPartTot.innerText = formatPrice(cartSubtotal);
+            const b2g1Banner = document.getElementById('checkout-b2g1-banner');
+            if (b2g1Banner) {
+                if (pricing.freeCount > 0) {
+                    b2g1Banner.style.background = '#ecfdf5';
+                    b2g1Banner.style.borderColor = '#10b981';
+                    b2g1Banner.style.color = '#065f46';
+                    b2g1Banner.innerHTML = `<span>🎉 <b>BUY 2 GET 1 FREE</b> Applied! (${pricing.freeCount} ${pricing.freeCount === 1 ? 'Item' : 'Items'} FREE)</span><span style="white-space:nowrap; font-weight:800; color:#059669;">-${formatPrice(pricing.buy2Get1Discount)}</span>`;
+                } else {
+                    const needed = 3 - pricing.totalQty;
+                    b2g1Banner.style.background = '#fff7ed';
+                    b2g1Banner.style.borderColor = '#f59e0b';
+                    b2g1Banner.style.color = '#92400e';
+                    b2g1Banner.innerHTML = `<span>🎁 Add <b>${needed} more ${needed === 1 ? 'item' : 'items'}</b> for <b>BUY 2 GET 1 FREE</b></span><span>🔥</span>`;
+                }
+            }
 
-            document.getElementById('price-subtotal-val').innerText = formatPrice(cartSubtotal);
+            document.getElementById('price-subtotal-val').innerText = formatPrice(pricing.rawSubtotal);
             const savingsRow = document.getElementById('price-savings-row');
-            if (savings > 0.01) {
+            if (pricing.catalogSavings > 0.01) {
                 savingsRow.style.display = 'flex';
-                document.getElementById('price-savings-val').innerText = '-' + formatPrice(savings);
+                document.getElementById('price-savings-val').innerText = '-' + formatPrice(pricing.catalogSavings);
             } else {
                 savingsRow.style.display = 'none';
             }
 
-            const fullPayDiscRow = document.getElementById('price-fullpay-discount-row');
-            const codRow = document.getElementById('price-cod-remaining-row');
-            const finalLabel = document.getElementById('price-final-label');
-            const stickyLabel = document.getElementById('sticky-payable-label');
-            const inrNote = document.getElementById('price-inr-note');
-            const gatewayHint = document.getElementById('checkout-sabpaisa-hint');
-
-            if (planCalc.plan === 'full') {
-                if (fullPayDiscRow) {
-                    fullPayDiscRow.style.display = 'flex';
-                    document.getElementById('price-fullpay-discount-val').innerText = '-' + formatPrice(planCalc.fullPayDiscount);
+            const b2g1Row = document.getElementById('price-b2g1-discount-row');
+            if (b2g1Row) {
+                if (pricing.freeCount > 0 && pricing.buy2Get1Discount > 0) {
+                    b2g1Row.style.display = 'flex';
+                    document.getElementById('price-b2g1-label').innerText = `🏷️ BUY 2 GET 1 FREE (${pricing.freeCount} Free ${pricing.freeCount === 1 ? 'Item' : 'Items'})`;
+                    document.getElementById('price-b2g1-discount-val').innerText = '-' + formatPrice(pricing.buy2Get1Discount);
+                } else {
+                    b2g1Row.style.display = 'none';
                 }
-                if (codRow) codRow.style.display = 'none';
-                if (finalLabel) finalLabel.innerText = 'Pay Now (10% Extra OFF)';
-                if (stickyLabel) stickyLabel.innerText = 'Pay Now (10% OFF)';
-                if (inrNote) inrNote.innerText = 'Includes Extra 10% OFF • ₹0.00 Due on Delivery';
-                if (gatewayHint) gatewayHint.innerText = `Pay ${formatPrice(planCalc.payableNow)} (10% Extra OFF) via UPI, Paytm, PhonePe, GPay or Cards`;
-            } else {
-                if (fullPayDiscRow) fullPayDiscRow.style.display = 'none';
-                if (codRow) {
-                    codRow.style.display = 'flex';
-                    document.getElementById('price-cod-remaining-val').innerText = formatPrice(planCalc.codRemaining);
-                }
-                if (finalLabel) finalLabel.innerText = 'Pay Now (30% Advance)';
-                if (stickyLabel) stickyLabel.innerText = '30% Advance Now';
-                if (inrNote) inrNote.innerText = `30% Advance Now • ${formatPrice(planCalc.codRemaining)} Cash on Delivery`;
-                if (gatewayHint) gatewayHint.innerText = `Pay ${formatPrice(planCalc.payableNow)} (30% Advance) online • ${formatPrice(planCalc.codRemaining)} on Delivery`;
             }
 
-            document.getElementById('price-final-total').innerText = formatPrice(planCalc.payableNow);
+            document.getElementById('price-final-total').innerText = formatPrice(pricing.finalTotal);
+
+            const inrNote = document.getElementById('price-inr-note');
+            if (inrNote) {
+                inrNote.innerText = pricing.freeCount > 0
+                    ? `Includes BUY 2 GET 1 FREE (-${formatPrice(pricing.buy2Get1Discount)}) • Free Delivery`
+                    : 'Full Payment • Free Pan-India Delivery';
+            }
 
             const summaryPayBtnText = document.getElementById('summary-pay-btn-text');
-            const fullBtnLabel = planCalc.plan === 'partial'
-                ? `Pay ${formatPrice(planCalc.payableNow)} Advance (30%)`
-                : `Pay ${formatPrice(planCalc.payableNow)} Full Amount (10% OFF)`;
-            if (summaryPayBtnText) summaryPayBtnText.innerText = fullBtnLabel;
+            if (summaryPayBtnText) {
+                summaryPayBtnText.innerText = `Pay ${formatPrice(pricing.finalTotal)}`;
+            }
 
             // Track Meta Pixel InitiateCheckout once
             if (!initiateCheckoutTracked) {
@@ -1299,7 +1238,7 @@
                         fbq('track', 'InitiateCheckout', {
                             content_ids: cart.map(i => String(i.id)),
                             num_items: totalItemsCount,
-                            value: planCalc.payableNow,
+                            value: pricing.finalTotal,
                             currency: 'INR'
                         });
                     }
@@ -1336,9 +1275,8 @@
                 summaryBtn.innerText = 'Redirecting to Payment... ⏳';
             }
 
-            const cartSubtotal = getCartTotal();
-            const planCalc = computePaymentPlanAmounts(cartSubtotal);
-            const amountToPay = planCalc.payableNow;
+            const pricing = getCartPricingBreakdown(cart);
+            const amountToPay = pricing.finalTotal;
             const orderNum = Math.floor(100000 + Math.random() * 900000);
             const orderId = `IKKO-${orderNum}`;
             const fullAddressText = `${address}, ${city}, ${state} - ${pin}`;
@@ -1348,14 +1286,15 @@
                 date: new Date().toISOString(),
                 status: 'pending_payment',
                 paymentMethod: 'sabpaisa',
-                paymentPlan: planCalc.plan,
-                paymentPlanLabel: planCalc.plan === 'partial'
-                    ? 'Partial Payment (30% Advance + 70% COD)'
-                    : 'Full Payment (Extra 10% OFF)',
-                originalSubtotal: planCalc.subtotal,
-                fullPayDiscount: planCalc.fullPayDiscount,
-                payableNow: planCalc.payableNow,
-                codRemaining: planCalc.codRemaining,
+                paymentPlan: 'full',
+                paymentPlanLabel: pricing.freeCount > 0
+                    ? `Full Payment (BUY 2 GET 1 FREE - ${pricing.freeCount} Free)`
+                    : 'Full Payment',
+                originalSubtotal: pricing.rawSubtotal,
+                buy2Get1Discount: pricing.buy2Get1Discount,
+                freeItemsCount: pricing.freeCount,
+                payableNow: amountToPay,
+                codRemaining: 0,
                 utr: 'Pending Payment',
                 customer: {
                     name,
@@ -1367,7 +1306,7 @@
                     pin
                 },
                 items: cart,
-                total: planCalc.finalOrderTotal
+                total: amountToPay
             };
 
             try {
@@ -1441,12 +1380,6 @@
         // Step 2 sticky bar visibility is handled cleanly via CSS (body.step2-active)
 
         window.addEventListener('load', () => {
-            try {
-                const prefPlan = localStorage.getItem('ikko_selected_plan') || sessionStorage.getItem('ikko_preferred_plan');
-                if (prefPlan === 'partial' || prefPlan === 'full') {
-                    selectedPaymentPlan = prefPlan;
-                }
-            } catch (e) {}
             showWizardStep(1);
             renderCheckoutSummary();
             try {

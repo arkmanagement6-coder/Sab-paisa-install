@@ -373,10 +373,9 @@
                     </div>
                 `;
 
-                const isPartial = order.paymentPlan === 'partial' && Number(order.codRemaining) > 0;
-                const isFullDiscount = order.paymentPlan === 'full' && Number(order.fullPayDiscount) > 0;
-                const paidAmount = isPartial ? (order.payableNow || order.total) : (order.payableNow || order.total);
-                const planLabel = order.paymentPlanLabel || (isPartial ? 'Partial Payment (30% Advance + 70% COD)' : 'Full Payment');
+                const hasB2G1 = Number(order.buy2Get1Discount) > 0;
+                const paidAmount = order.payableNow || order.total;
+                const planLabel = order.paymentPlanLabel || 'Full Payment';
 
                 card.innerHTML = `
                     <div class="confirmation-success-header">
@@ -403,7 +402,7 @@
                             <p>
                                 <strong>Method:</strong> Online Payment<br>
                                 <strong>Plan:</strong> ${planLabel}<br>
-                                <strong>Status:</strong> ${isPartial ? '30% Advance Paid • 70% COD' : 'Paid &amp; Confirmed'}<br>
+                                <strong>Status:</strong> Paid &amp; Confirmed<br>
                                 <strong>Delivery:</strong> Express Shipping (5–7 Days)
                             </p>
                         </div>
@@ -419,24 +418,19 @@
                             <span>Order Subtotal</span>
                             <span>${safeFormatPrice(order.originalSubtotal || order.total)}</span>
                         </div>
-                        ${isFullDiscount ? `
+                        ${hasB2G1 ? `
                         <div class="totals-row savings">
-                            <span>Extra 10% Full-Pay Discount</span>
-                            <span>-${safeFormatPrice(order.fullPayDiscount)}</span>
+                            <span>🎁 BUY 2 GET 1 FREE (${order.freeItemsCount || 1} Free)</span>
+                            <span>-${safeFormatPrice(order.buy2Get1Discount)}</span>
                         </div>` : ''}
                         <div class="totals-row">
                             <span>Pan-India Shipping</span>
                             <span style="color: #059669; font-weight: 800;">FREE</span>
                         </div>
                         <div class="totals-row final">
-                            <span>${isPartial ? 'Paid Now (30% Advance)' : 'Total Paid'}</span>
+                            <span>Total Paid</span>
                             <span style="color: #059669;">${safeFormatPrice(paidAmount)}</span>
                         </div>
-                        ${isPartial ? `
-                        <div class="cod-balance-banner">
-                            <span>💵 Remaining Cash on Delivery (70% COD)</span>
-                            <span>${safeFormatPrice(order.codRemaining)}</span>
-                        </div>` : ''}
                     </div>
 
                     <div class="continue-btn-wrap">

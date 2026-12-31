@@ -223,7 +223,7 @@
                         <div class="auth-brand-head">
                             <div class="auth-brand-icon">👤</div>
                             <h1>Customer Account</h1>
-                            <p>Sign in or create your account to track your orders, payment receipts &amp; COD balance.</p>
+                            <p>Sign in or create your account to track your orders &amp; payment receipts.</p>
                         </div>
 
                         <div class="auth-tabs">
@@ -494,11 +494,9 @@
                             month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
                         });
 
-                        const planDetailsHtml = o.paymentPlan === 'partial'
-                            ? `<span style="background:#fef3c7; color:#b45309; padding:3px 8px; border-radius:6px; font-weight:700;">30% Advance: ${formatPrice(o.payableNow || 0)} • COD Due: ${formatPrice(o.codRemaining || 0)}</span>`
-                            : (o.paymentPlan === 'full' && Number(o.fullPayDiscount) > 0
-                                ? `<span style="background:#d1fae5; color:#065f46; padding:3px 8px; border-radius:6px; font-weight:700;">Full Payment (Extra 10% OFF) — ${formatPrice(o.payableNow || o.total || 0)}</span>`
-                                : `<span>Method: <strong>Online Payment</strong></span>`);
+                        const planDetailsHtml = Number(o.buy2Get1Discount) > 0
+                            ? `<span style="background:#d1fae5; color:#065f46; padding:3px 8px; border-radius:6px; font-weight:700;">🎁 BUY 2 GET 1 FREE Applied (-${formatPrice(o.buy2Get1Discount)})</span>`
+                            : `<span>Method: <strong>Online Payment</strong></span>`;
 
                         return `
                             <div class="order-card ${cardExtraClass}">
@@ -548,7 +546,7 @@
                 <div class="dash-topbar">
                     <div class="dash-welcome">
                         <h1>Welcome, ${customer.name || 'Customer'}</h1>
-                        <p>Track your orders, payment receipts &amp; COD details in real time.</p>
+                        <p>Track your orders &amp; payment receipts in real time.</p>
                     </div>
                     <div class="dash-actions">
                         <span class="live-sync-pill"><span class="live-dot"></span> Live Status Sync On</span>

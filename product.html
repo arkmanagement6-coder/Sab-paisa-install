@@ -51,45 +51,6 @@
     <script src="app-core.js?v=300.0"></script>
     <script>
         let selectedProduct = null;
-        let pdpSelectedPlan = (() => {
-            try {
-                const saved = localStorage.getItem('ikko_selected_plan');
-                return (saved === 'partial' || saved === 'full') ? saved : 'full';
-            } catch (e) { return 'full'; }
-        })();
-
-        function selectPdpPlan(plan) {
-            pdpSelectedPlan = plan === 'partial' ? 'partial' : 'full';
-            try {
-                localStorage.setItem('ikko_selected_plan', pdpSelectedPlan);
-                sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan);
-            } catch (e) {}
-            const codBox = document.getElementById('pdp-plan-cod');
-            const fullBox = document.getElementById('pdp-plan-full');
-            if (codBox) codBox.classList.toggle('active', pdpSelectedPlan === 'partial');
-            if (fullBox) fullBox.classList.toggle('active', pdpSelectedPlan === 'full');
-        }
-
-        function updatePdpPaymentCalc() {
-            if (!selectedProduct) return;
-            const qtyInput = document.getElementById('pdp-qty');
-            const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : 1) || 1);
-            const unitPrice = parsePrice(selectedProduct.price) || 0;
-            const subtotal = unitPrice * qty;
-            const booking30 = Number((subtotal * 0.30).toFixed(2));
-            const cod70 = Number((subtotal - booking30).toFixed(2));
-            const discount10 = Number((subtotal * 0.10).toFixed(2));
-            const fullPay90 = Number((subtotal - discount10).toFixed(2));
-
-            const elBook = document.getElementById('pdp-calc-booking');
-            const elCod = document.getElementById('pdp-calc-cod');
-            const elFull = document.getElementById('pdp-calc-full');
-            const elSave = document.getElementById('pdp-calc-save');
-            if (elBook) elBook.innerText = formatPrice(booking30);
-            if (elCod) elCod.innerText = formatPrice(cod70);
-            if (elFull) elFull.innerText = formatPrice(fullPay90);
-            if (elSave) elSave.innerText = '-' + formatPrice(discount10);
-        }
 
         function getProductCategory(product) {
             if (product.category) return product.category;
@@ -246,21 +207,15 @@
         }
 
         async function handleBuyNow() {
+            if (!selectedProduct || selectedProduct.stockStatus === 'out-of-stock') return;
             const qty = parseInt(document.getElementById('pdp-qty').value) || 1;
-            try {
-                localStorage.setItem('ikko_selected_plan', pdpSelectedPlan);
-                sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan);
-            } catch (e) {}
             await addToCart(selectedProduct.id, qty);
             window.location.href = 'checkout.html';
         }
 
         async function handleAddToCartPDP() {
+            if (!selectedProduct || selectedProduct.stockStatus === 'out-of-stock') return;
             const qty = parseInt(document.getElementById('pdp-qty').value) || 1;
-            try {
-                localStorage.setItem('ikko_selected_plan', pdpSelectedPlan);
-                sessionStorage.setItem('ikko_preferred_plan', pdpSelectedPlan);
-            } catch (e) {}
             await addToCart(selectedProduct.id, qty);
         }
 
@@ -363,59 +318,27 @@
                         <span class="pdp-sale-price">${selectedProduct.price}</span>
                         ${hasDiscount ? `<span class="pdp-compare-price">${selectedProduct.comparePrice}</span>` : ''}
                         ${selectedProduct.badge ? `<span class="pdp-badge-save">${selectedProduct.badge}</span>` : (hasDiscount && percentSaved > 0 ? `<span class="pdp-badge-save">Save ${percentSaved}%</span>` : '')}
-                        ${selectedProduct.stockStatus === 'out-of-stock' ? `<span class="pdp-badge-soldout">Sold Out</span>` : ''}
+                        ${selectedProduct.stockStatus === 'out-of-stock' ? `<span class="pdp-badge-soldout">Out of Stock</span>` : ''}
                     </div>
 
-                    <!-- Live Payment Plan Calculator (30% Booking + 70% COD vs Full Payment 10% Instant Discount) -->
-                    <div class="pdp-plan-calc">
-                        <div class="pdp-plan-calc-head">
-                            <span>💳 Payment Options</span>
-                            <span style="font-size: 0.74rem; color: #059669; font-weight: 700;">Select Your Plan</span>
-                        </div>
-                        <div class="pdp-plan-calc-grid">
-                            <div class="pdp-plan-box cod-box ${pdpSelectedPlan === 'partial' ? 'active' : ''}" id="pdp-plan-cod" onclick="selectPdpPlan('partial')">
-                                <div class="pdp-plan-box-top">
-                                    <span>💵 30% Booking + COD</span>
-                                    <span class="pdp-plan-tag amber">70% COD</span>
-                                </div>
-                                <div class="pdp-plan-line green-val">
-                                    <span>Booking Now (30%)</span>
-                                    <strong id="pdp-calc-booking">${formatPrice(Number((priceNum * 0.30).toFixed(2)))}</strong>
-                                </div>
-                                <div class="pdp-plan-line amber-val">
-                                    <span>Remaining on COD</span>
-                                    <strong id="pdp-calc-cod">${formatPrice(Number((priceNum - Number((priceNum * 0.30).toFixed(2))).toFixed(2)))}</strong>
-                                </div>
-                            </div>
-                            <div class="pdp-plan-box full-box ${pdpSelectedPlan === 'full' ? 'active' : ''}" id="pdp-plan-full" onclick="selectPdpPlan('full')">
-                                <div class="pdp-plan-box-top">
-                                    <span>🔥 Full Payment</span>
-                                    <span class="pdp-plan-tag green">10% OFF</span>
-                                </div>
-                                <div class="pdp-plan-line green-val">
-                                    <span>Pay Full Now</span>
-                                    <strong id="pdp-calc-full">${formatPrice(Number((priceNum - Number((priceNum * 0.10).toFixed(2))).toFixed(2)))}</strong>
-                                </div>
-                                <div class="pdp-plan-line">
-                                    <span>Instant 10% Discount</span>
-                                    <strong id="pdp-calc-save" style="color: #059669;">-${formatPrice(Number((priceNum * 0.10).toFixed(2)))}</strong>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- BUY 2 GET 1 FREE Offer Banner -->
+                    <div style="margin: 14px 0 18px 0; padding: 12px 14px; border-radius: 12px; background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%); border: 1.5px dashed #10b981; color: #065f46; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.88rem; font-weight: 700;">
+                        <span>🎁 <strong>Special Offer:</strong> BUY 2 GET 1 FREE — Add 3 items to cart &amp; get 1 FREE automatically!</span>
+                        <span style="background: #059669; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap;">AUTO APPLIED</span>
                     </div>
 
                     <div class="pdp-actions-card">
                         <div class="pdp-actions-row">
                             <span class="pdp-qty-label">Quantity:</span>
                             <div class="qty-selector">
-                                <button onclick="const input = document.getElementById('pdp-qty'); input.value = Math.max(1, parseInt(input.value) - 1); updatePdpPaymentCalc();">-</button>
-                                <input type="number" id="pdp-qty" value="1" min="1" oninput="updatePdpPaymentCalc()" onchange="updatePdpPaymentCalc()" ${selectedProduct.stockStatus === 'out-of-stock' ? 'disabled' : ''}>
-                                <button onclick="const input = document.getElementById('pdp-qty'); input.value = parseInt(input.value) + 1; updatePdpPaymentCalc();">+</button>
+                                <button onclick="const input = document.getElementById('pdp-qty'); input.value = Math.max(1, parseInt(input.value) - 1);">-</button>
+                                <input type="number" id="pdp-qty" value="1" min="1" ${selectedProduct.stockStatus === 'out-of-stock' ? 'disabled' : ''}>
+                                <button onclick="const input = document.getElementById('pdp-qty'); input.value = parseInt(input.value) + 1;">+</button>
                             </div>
                         </div>
                         <div class="pdp-btns-wrapper">
-                            <button class="pdp-add-btn" ${selectedProduct.stockStatus === 'out-of-stock' ? 'disabled' : ''} onclick="handleAddToCartPDP()">${selectedProduct.stockStatus === 'out-of-stock' ? 'Sold Out' : 'Add to Cart'}</button>
-                            <button class="pdp-buy-btn" ${selectedProduct.stockStatus === 'out-of-stock' ? 'disabled' : ''} onclick="handleBuyNow()">${selectedProduct.stockStatus === 'out-of-stock' ? 'Sold Out' : 'Buy It Now'}</button>
+                            <button class="pdp-add-btn" ${selectedProduct.stockStatus === 'out-of-stock' ? 'disabled style="opacity:0.6; cursor:not-allowed; background:#94a3b8;"' : ''} onclick="handleAddToCartPDP()">${selectedProduct.stockStatus === 'out-of-stock' ? 'Out of Stock' : 'Add to Cart'}</button>
+                            <button class="pdp-buy-btn" ${selectedProduct.stockStatus === 'out-of-stock' ? 'disabled style="opacity:0.6; cursor:not-allowed; background:#94a3b8;"' : ''} onclick="handleBuyNow()">${selectedProduct.stockStatus === 'out-of-stock' ? 'Out of Stock' : 'Buy It Now'}</button>
                         </div>
                     </div>
 
