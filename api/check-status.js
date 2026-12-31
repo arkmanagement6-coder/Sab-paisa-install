@@ -131,8 +131,8 @@ module.exports = async (req, res) => {
 
         // Fallbacks to credentials provided by user
         const merchantId = settings.sabpaisaMerchantId || 'ARKM1';
-        const apiKey = settings.sabpaisaApiKey || 'sp_P4FN07lSTKNxqbLdT2SN5ZvKCzBTxasI0PgsMaM7_Og';
-        const secretKey = settings.sabpaisaSecretKey || 'sec_C-0PTD_nPJ2Q4j7JDGDqhmqQLYyNEXTLkiJgp_dAAMU';
+        const apiKey = settings.sabpaisaApiKey || 'sp_GyFnan_rzLBnWAZX3jowPaf0t2CarBgQu6gqH69h10g';
+        const secretKey = settings.sabpaisaSecretKey || 'sec_hpGUhme8y22uzzYot9V3_7Fg2LQ53soVvSX4XTF4kh0';
         const isLive = settings.sabpaisaMode !== 'test'; // default to live
 
         // Base URL selection

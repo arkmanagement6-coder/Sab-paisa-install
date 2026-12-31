@@ -85,8 +85,8 @@ module.exports = async (req, res) => {
         // Read SabPaisa credentials from settings.json
         let settings = {
             sabpaisaMerchantId: 'ARKM1',
-            sabpaisaApiKey: 'sp_P4FN07lSTKNxqbLdT2SN5ZvKCzBTxasI0PgsMaM7_Og',
-            sabpaisaSecretKey: 'sec_C-0PTD_nPJ2Q4j7JDGDqhmqQLYyNEXTLkiJgp_dAAMU'
+            sabpaisaApiKey: 'sp_GyFnan_rzLBnWAZX3jowPaf0t2CarBgQu6gqH69h10g',
+            sabpaisaSecretKey: 'sec_hpGUhme8y22uzzYot9V3_7Fg2LQ53soVvSX4XTF4kh0'
         };
 
         const settingsPath = path.join(process.cwd(), 'settings.json');
@@ -103,8 +103,8 @@ module.exports = async (req, res) => {
         }
 
         const clientCode = settings.sabpaisaMerchantId || settings.sabpaisaClientCode || 'ARKM1';
-        const apiKey = settings.sabpaisaApiKey || 'sp_P4FN07lSTKNxqbLdT2SN5ZvKCzBTxasI0PgsMaM7_Og';
-        const secretKey = settings.sabpaisaSecretKey || 'sec_C-0PTD_nPJ2Q4j7JDGDqhmqQLYyNEXTLkiJgp_dAAMU';
+        const apiKey = settings.sabpaisaApiKey || 'sp_GyFnan_rzLBnWAZX3jowPaf0t2CarBgQu6gqH69h10g';
+        const secretKey = settings.sabpaisaSecretKey || 'sec_hpGUhme8y22uzzYot9V3_7Fg2LQ53soVvSX4XTF4kh0';
 
         const protocol = req.headers['x-forwarded-proto'] || 'https';
         const host = req.headers['host'] || 'www.ikkodigital.store';

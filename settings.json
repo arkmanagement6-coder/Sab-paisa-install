@@ -1,8 +1,8 @@
 {
   "sabpaisaEnabled": true,
   "sabpaisaClientCode": "ARKM1",
-  "sabpaisaApiKey": "sp_P4FN07lSTKNxqbLdT2SN5ZvKCzBTxasI0PgsMaM7_Og",
-  "sabpaisaSecretKey": "sec_C-0PTD_nPJ2Q4j7JDGDqhmqQLYyNEXTLkiJgp_dAAMU",
+  "sabpaisaApiKey": "sp_GyFnan_rzLBnWAZX3jowPaf0t2CarBgQu6gqH69h10g",
+  "sabpaisaSecretKey": "sec_hpGUhme8y22uzzYot9V3_7Fg2LQ53soVvSX4XTF4kh0",
   "sabpaisaEndpoint": "https://merchant-api.sabpaisa.in/api/v2/payments",
   "firebaseEnabled": true,
   "firebaseConfig": {
