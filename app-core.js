@@ -158,7 +158,7 @@ const INITIAL_PRODUCTS = [
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_11.webp",
       "Image/MindOne%20Pro%20Card-Sized%20AI%20Smartphone/ikko_22.webp"
     ],
-    "price": "₹499.00",
+    "price": "₹999.00",
     "category": "smart-phone",
     "url": "/products/mindone-pro-card-sized-ai-smartphone-copy",
     "images": [
@@ -358,7 +358,7 @@ const INITIAL_PRODUCTS = [
     "handle": "apple-ipad-mini-a20-pro-wi-fi-128gb-with-standard-glass-starlight",
     "url": "/products/apple-ipad-mini-a20-pro-wi-fi-128gb-with-standard-glass-starlight",
     "category": "computers",
-    "price": "₹399.00",
+    "price": "₹3,999.00",
     "comparePrice": "₹58,299.00",
     "badge": "",
     "rating": 4.4,
@@ -767,7 +767,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "rating": 4.4,
     "reviewsCount": 18118,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/TCL-65-Q-Series-QLED-4K-UHD-HDR-Smart-Google-TV-NEW-2025-Dolby-Vision-Dolby-Atmos-Motion-Rate-240-HDR-10-Auto-Game-Mode-65Q51K_27807346-fdd7-4daa-9714-8ab7f9b36162.09fab10f056b8a063ef0417f2b839283.jpeg",
     "localFallbackImage": "Image/walmart/14513322750/main.jpeg",
     "images": [
@@ -1671,7 +1671,7 @@ const INITIAL_PRODUCTS = [
     "badge": "",
     "rating": 4.4,
     "reviewsCount": 74,
-    "stockStatus": "in-stock",
+    "stockStatus": "out-of-stock",
     "image": "https://i5.walmartimages.com/seo/SimpliSafe-7-piece-Home-Security-System-Optional-24-7-Professional-Monitoring-No-Contract_57e693fd-60de-4572-a365-511530b413d7.d1c38890af4709ab588623b86b13ec8a.png",
     "localFallbackImage": "Image/walmart/19216565191/main.png",
     "images": [
@@ -2294,7 +2294,7 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
-const CURRENT_PRODUCTS_VERSION = 'v324_inr_18';
+const CURRENT_PRODUCTS_VERSION = 'v327_inr_18';
 
 function dbInit() {
     const cachedVersion = localStorage.getItem('ikko_products_version');
